@@ -1,0 +1,328 @@
+﻿/* Steam OLED 1.3.4 - desktop-only OLED surfaces and rounded library banners/cards.
+   Semantic selectors plus class hashes resolved from the installed Steam build. */
+._1_cYNJSvS6IXs9vLTEYjy5,
+._14wqdluDeDnnEcg3OSLEmd,
+._17iCvVAxnC3dSA3LKShx_t,
+._17uEBe5Ri8TMsnfELvs8-N,
+._198BXmMkKpjGgrrvy8rZLr,
+._1bq4x9pa4-9RLY-dXWUZTp,
+._1C4ofWxNRcQbDwIk05CYUY,
+._1DLmEVjfX3d7Ec8CW7vJnt,
+._1e6tjguQEHdYIehM9aRmO5,
+._1eZi9D2dwrPAL_LgwE0KVv,
+._1HZy7BvOZuPT8feUwadL4W:not(._3xi-HLpFVHaakihoqhQ_6C *),
+._1iO7MC6rgUjbDf49AE6hCm,
+._1iWOJQlrzyvbZvZo_x2KA3,
+._1nTD-C3qRvYp3RSRZSegz3,
+._1OMmVJHDgNwOt0Wqn0hrf9,
+._1PY8F7ZGiEdmM7634_AnUK,
+._1rDh5rXSFZJOqCa4UpnI4z,
+._1TBJ1lK-VmJ2h1lXzBtGxA,
+._1UuM8B1MkiPFqJqO5XkYeZ,
+._1ZS_xta5HMXzR8JgxDH6n7,
+._20v4MHXd0kP4rRu6ZTAGQU,
+._276E6ijBpjMA2_iTxNhhjc,
+._298_NBin_2wV9a3P1Smj5i,
+._2CEKFex6JMsAse2lqMMjUp,
+._2Dd4T78PcCTUVgOtDGFY5j,
+._2DZ22hi3bSpiIOoroFSaO_,
+._2FMNpalUV1wDdi-cywGIMN,
+._2GceJftKyMg1enB0KTSdLv,
+._2GqvVM-UeNGM7ptNftUVn_,
+._2gSXCB6PbOlMxslr8hm6dm,
+._2HQkJiiv6Bt1JagAPfUpnV,
+._2iE-78WxX2Pj4GHbq7YJiA,
+._2kqz-bSlDu-I49_cV_wicB,
+._2L3s2nzh7yCnNESfI5_dN1,
+._2l416KfEtI4CL0mCUEmOBw,
+._2MKO5j24KqDdD-92hH5FXi,
+._2Nq6ov7A1hGcHXVOXNt_OE,
+._2r4TK4BAuU-J4FuF_O7v_5,
+._2rK4YqGvSzXLj1bPZL8xMJ,
+._2sl_ld4h49_4MhwbZsqG5Y,
+._2sNr7PFYcJZWNkEMCDVVPR,
+._2tC_c87MH67xQM7Y0pVyXm,
+._2TKEazUUS3TlniZfpc8OOe,
+._30OZKo30O8GHw5FK12Zu8V,
+._31ptFGGMZrSQc5BCX1e5lm,
+._36r2az6roul_Oej7D4BMI6,
+._38MncfB91VUpkDo8NSxAeV,
+._39oUCO1OuizVPwcnnv88no,
+._3aht--c1L66YvvpY-Il67f,
+._3AhYljPF4e4E8LaBt-FoY0,
+._3BFcmjAaMyP6GTPwc0VyWi,
+._3F4YRi5x8CjExTV0rOdSL-,
+._3fLo166MlaNqP8r8tTyRz,
+._3-GyQfKnKaWozIRLOw4BjY,
+._3kK4VZViqBjOlDtDPzofcS,
+._3mz8wQ6Q44B8P7pzPP4Iyw,
+._3OGeKUgr_1EvormVh8S7uH,
+._3Sb2o_mQ30IDRh0C72QUUu,
+._3ugJ_KPVlOd9oeYm-fYC_w,
+._3vCzSrrXZzZjVJFZNg9SGu,
+._3WJCt_OkjPA6npxOtguSt5,
+._3x1HklzyDs4TEjACrRO2tB,
+._3yiWpBXwEmDLlaIupVXjUt,
+._3yTl3RiWfo-Itg-xp967wP,
+._3Z3ohQ8-1NKnCZkbS6fvy,
+._3Z7VQ1IMk4E3HsHvrkLNgo,
+._9sPoVBFyE_vE87mnZJ5aB,
+.ActivityFeedContainer,
+.AdvancedSearchContainer,
+.AdvancedSearchPane,
+.AppDetailsContent,
+.AppDetailSectionList,
+.AppDetailsMain,
+.AppDetailsOverviewPanel,
+.AppDetailsSection,
+.AppDetailsSectionContainer,
+.AppDetailsTransitionGroup,
+.AppFilterSearch,
+.BottomBar,
+.chatEntry,
+.chatHistory,
+.chatRoomGroupNav,
+.ChatRoomListContainer,
+.chatWindow,
+.CollectionContents,
+.CollectionHeader,
+.CollectionsButton,
+.ContentFrame,
+.contextMenu,
+.ContextMenu,
+.contextMenuContents,
+.ContextMenuPopup,
+.DialogContent,
+.DialogContent_InnerWidth,
+.DownloadsPage,
+.EventBody,
+.EventHeaderBlock,
+.friendListFooter,
+.friendListHeaderContainer,
+.friendlistListContainer,
+.FriendsListContent,
+.friendsListSectionTitle,
+.GameInfoQuickLinks,
+.GameList,
+.GameListHomeAndSearch,
+.GameListSectionHeader,
+.GamePlaySummaryContainer,
+.GamePlaySummaryEvents,
+.GamePlaySummaryHeader,
+.HomeBox,
+.IUPLZJhHdBex9tQTgC6Ug,
+.KP71O20zFXDPkRko_NlMm,
+.LeftListSizableContainer,
+.Library,
+.LibraryHome,
+.LibraryWindowDivider,
+.LibriMVXcLl1HB60ZUp78,
+.LocalContentContainer,
+.MainPanel,
+.ModalPosition_Content > .DialogContent,
+.NEMXhMlqXOCJwfgWlHXhT,
+.OuterFrame,
+.P_gQ8X-yCsgXeXpP68KS0,
+.PlayBar,
+.RGNMWtyj73_-WdhflrmuY,
+.SearchFieldBackground,
+.SEmVpmXrYVl3OxL1sDFTg,
+.SettingsDialog,
+.SettingsDialogBody,
+.SettingsDialogNavigation,
+.SettingsDialogSubHeader,
+.Showcase,
+.ShowcaseOuter,
+.StatusBar,
+.SummaryCarouselContainer,
+.SummaryCarouselScrollingContainer,
+.SummaryContainer,
+.SummaryContainerChildren,
+.SuperNavBar,
+.T1vaW6NldJgDyfnHKNbxK,
+.TitleBar,
+.TopBar,
+.u1xD3KJEgksF_J_5TLZzO,
+.UpdatesContainer,
+.V7RuDNUxhxoBRaiGWbk3B,
+.vCCmYvn9yQ_V8CpKupllU,
+.vEjyNhuB8Y2lwFc7zj8gj,
+.ViewFiltersBar,
+.Woh0kBQCmatzC1daBX9i6,
+.YouUnlocked,
+body.DesktopUI,
+body.friendsui-container {
+  background-color: #000000 !important;
+  background-image: none !important;
+}
+/* Keep existing border dimensions; only change their color. */
+.DialogContent, .contextMenu, .contextMenuContents,
+.LeftListSizableContainer, .friendListHeaderContainer, .friendListFooter {
+  border-color: #252525 !important;
+}
+/* Inputs remain distinguishable from the black canvas. */
+input.DialogInput, textarea.DialogInput {
+  background-color: #000000 !important;
+  color: #dfe3e6 !important;
+}
+/* Steam's own hover, selection, focus, action buttons and status colors remain. */
+/* Neutral sidebar controls: outlined so black controls remain discoverable. */
+._1ZS_xta5HMXzR8JgxDH6n7 .DialogDropDown,
+._1ZS_xta5HMXzR8JgxDH6n7 input,
+.AppFilterSearch input,
+._2DZ22hi3bSpiIOoroFSaO_ input {
+  background-color: #000 !important;
+  background-image: none !important;
+  box-shadow: inset 0 0 0 1px #252525 !important;
+}
+/* Remove only the gray fade at the top of the sidebar. */
+.HomeBox > div:not(:hover),
+._3AhYljPF4e4E8LaBt-FoY0 > div:not(:hover) {
+  background-color: #000 !important;
+}
+._1ZS_xta5HMXzR8JgxDH6n7 ._2ryPgV3cJuO9ZNSR1ge1Ja {
+  background-image: linear-gradient(to bottom, #000, transparent) !important;
+}
+/* Rounded library news cards and their inset thumbnails. */
+:root[data-oled-corners="true"] .UVeN0kaD3zv1feMj_mMw5.By7D93oEZkZtBeg23NDoR,
+:root[data-oled-corners="true"] .UVeN0kaD3zv1feMj_mMw5._3xi-HLpFVHaakihoqhQ_6C {
+  border-radius: var(--oled-radius) !important;
+  overflow: hidden !important;
+  clip-path: none !important;
+}
+/* A real border follows the radius; Steam's rectangular border-image does not.
+   Preserve the existing 1px border dimensions and native blue backgrounds. */
+:root[data-oled-corners="true"] .UVeN0kaD3zv1feMj_mMw5._3xi-HLpFVHaakihoqhQ_6C {
+  border-image: none !important;
+  border-color: #19749b !important;
+}
+:root[data-oled-corners="true"] ._3xi-HLpFVHaakihoqhQ_6C .VytJzt3Z_t6332-n24Yrc,
+:root[data-oled-corners="true"] ._3xi-HLpFVHaakihoqhQ_6C .ddB5GVHCwLezhshXUMCNL img,
+:root[data-oled-corners="true"] ._1HZy7BvOZuPT8feUwadL4W .ddB5GVHCwLezhshXUMCNL,
+:root[data-oled-corners="true"] ._1HZy7BvOZuPT8feUwadL4W .VytJzt3Z_t6332-n24Yrc {
+  border-radius: var(--oled-small-radius) !important;
+  overflow: hidden !important;
+}
+
+/* Round the library banner's artwork layer, including its blurred backing.
+   Keep the outer 3D container, logo, controls and layout unchanged. */
+:root[data-oled-corners="true"] ._2gZXhRmKUk68pA28-5ZmGQ ._1IX7FPSY9Jb82KhBVBSkZa {
+  border-radius: var(--oled-radius) !important;
+  overflow: hidden !important;
+}
+
+/* Steam OLED 1.2: verified against live Steam DOM, October 2026.
+   The banner is painted at negative z depth inside this transparent 3D layer.
+   Making that layer opaque hides the loaded hero even without touching <img>. */
+:root ._1SvpjsckP9cPRxO6gCBHrw {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+/* The overview's two decorative glass layers also paint over its background. */
+:root .Jbe--NUNw7sxbxGsMSjVa,
+:root ._1_cYNJSvS6IXs9vLTEYjy5::before,
+:root ._1_cYNJSvS6IXs9vLTEYjy5::after {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+/* Observed neutral surfaces. Scope generic names to exact class hashes. */
+:root ._3pSPluBgf0NeR1kkCLWMhR,
+:root ._2PF_m-I5yte3WnQhpcz8RC,
+:root ._20QAC4WMXm8qFE8waUT5oo,
+:root ._2sYIghGVXJr6tsQVvcryy8:not(.sXMOsx8OIRalBMxO9yFY5),
+:root ._31ptFGGMZrSQc5BCX1e5lm,
+:root ._38t1mljBjmJfqjpVzMT1CG,
+:root ._2xTb6N-jUUQ-mIkMB6OVMm {
+  background-color: #000 !important;
+  background-image: none !important;
+}
+
+/* Achievement page: paint the row surface, never individual text rectangles. */
+:root ._3FQHgRosfNJYE44Fsd_U6z,
+:root ._2kMZ9dNT_LVROmPbKzcCHo,
+:root ._2FqpD91Xarb7f0uIOuXFOR:has(._3FQHgRosfNJYE44Fsd_U6z),
+:root ._2Kmn7fJOkLT4KyWl467a9M,
+:root ._2cIsMgTamV-qptkDKO0XNC,
+:root ._316Uo4SBrQ_beBdSYn2HNO,
+:root ._3SGC6De_ZUjSViw20mnvYv,
+:root ._gDkIgrqhJq-FtbuR9wJi,
+:root ._3FQHgRosfNJYE44Fsd_U6z .DialogDropDown {
+  background-color: #000 !important;
+  background-image: none !important;
+}
+:root ._2Kmn7fJOkLT4KyWl467a9M,
+:root ._2cIsMgTamV-qptkDKO0XNC {
+  box-shadow: inset 0 0 0 1px #202020 !important;
+}
+:root ._3FQHgRosfNJYE44Fsd_U6z input.DialogInput,
+:root ._3FQHgRosfNJYE44Fsd_U6z .DialogDropDown {
+  box-shadow: inset 0 0 0 1px #252525 !important;
+}
+:root ._3FQHgRosfNJYE44Fsd_U6z .mvXQPo2h9znbzUIQ5M_pk,
+:root ._3FQHgRosfNJYE44Fsd_U6z ._2JMCwDnci417IQWAf73GQh,
+:root ._3FQHgRosfNJYE44Fsd_U6z ._2R7YmAl504ZKKGFZJbu9Q1,
+:root ._3FQHgRosfNJYE44Fsd_U6z ._1GexwAUhhfR9pV4hZKQqQB {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+:root ._3FQHgRosfNJYE44Fsd_U6z ._3Fjw7Sm_QUgOr8r3khWTSm {
+  background-image: linear-gradient(transparent, #000) !important;
+}
+
+/* Downloads canvas, chart backing, queue and completed list.
+   Do not touch graph bars/lines, progress fills, blue controls or hero artwork. */
+:root ._1bq4x9pa4-9RLY-dXWUZTp ._3KDkLoCR8OM8xfdQysKn9t,
+:root ._1bq4x9pa4-9RLY-dXWUZTp ._1ugNiylO2vKXhirsGocAxa,
+:root ._1bq4x9pa4-9RLY-dXWUZTp ._373v1eWNyaPKhgnea9FZSt,
+:root ._1bq4x9pa4-9RLY-dXWUZTp ._3mdnpmV9S9u27eB5JFwFNk,
+:root ._1bq4x9pa4-9RLY-dXWUZTp .mw7VZNUZJWOhSrh3-kiym,
+:root ._1bq4x9pa4-9RLY-dXWUZTp ._1VNuYHM6BPBOJspC6zPf5r:not(:hover):not(.gpfocus):not(._3-SbBb63lDnu6LzKV-q3Cg) {
+  background-color: #000 !important;
+  background-image: none !important;
+}
+/* Keep neutral actions distinguishable on black; hover/focus remain native. */
+:root ._1bq4x9pa4-9RLY-dXWUZTp button.DialogButton.Secondary:not(:hover):not(:focus-visible) {
+  background-color: #000 !important;
+  box-shadow: inset 0 0 0 1px #303030 !important;
+}
+/* The library activity composer is another native neutral surface. */
+:root ._1JlC29Ic6L-QvL-39X_d-X {
+  background-color: #000 !important;
+  box-shadow: inset 0 0 0 1px #202020 !important;
+}
+:root ._2d1hSvdpY5L2-GN1EnUb9Z {
+  background-color: #000 !important;
+}
+/* Downloads: panel canvas and the placeholder shown when no game is downloading.
+   A real downloading game's hero image remains untouched. */
+:root ._1bq4x9pa4-9RLY-dXWUZTp ._3Mbhnlk1Go2j8yCdjthzc7,
+:root ._1bq4x9pa4-9RLY-dXWUZTp .OINnOU8K5HzPe2nzczpZi,
+:root ._1bq4x9pa4-9RLY-dXWUZTp ._3mZ2rKd2RECK4q4ufmsDYX.pHDI1ddoKXceD5KL7W-4z {
+  background-color: #000 !important;
+  background-image: none !important;
+}
+
+/* Spacer below main navigation, observed in the running desktop client. */
+:root ._2CmrnGY-Amtd83ScJkFvx2,
+:root .UkR3sY319PuaUNuUWks2K {
+  background-color: #000 !important;
+}
+:root ._3WJCt_OkjPA6npxOtguSt5 .DialogDropDown_CurrentDisplay,
+:root ._3WJCt_OkjPA6npxOtguSt5 .DialogDropDown_Arrow {
+  background-color: #000 !important;
+}
+:root ._3qDWQGB0rtwM3qpXTb11Q-:not(:hover):not(:focus-visible),
+:root .RtSv39ZoBOySnb8XQ5hJf._3qhGkQ5qLVNQQ-J2-uPoHt:not(:hover),
+:root ._3yD46y5pd3zOGR7CzKs0mC:not(:hover) {
+  background-color: #000 !important;
+  box-shadow: inset 0 0 0 1px #202020 !important;
+}
+
+/* Neutral icon buttons keep a fine inset edge and visible hover feedback. */
+:root ._3pSPluBgf0NeR1kkCLWMhR,
+:root ._2PF_m-I5yte3WnQhpcz8RC {
+  box-shadow: inset 0 0 0 1px #202020 !important;
+}
+

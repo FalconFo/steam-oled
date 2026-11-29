@@ -1,0 +1,105 @@
+:root { --oled-refinements-enabled:1; --oled-accent:#58a6ed; --oled-accent-rgb:88,166,237; --oled-radius:10px; --oled-small-radius:6px; }
+/* These rules never recolor native action/status buttons or webpage content. */
+:root[data-oled-selection="true"] .GameListEntryContainer._1UBpAXP408Ez_L_mXhW5Q9,
+:root[data-oled-selection="true"] ._2-O4ZG0KrnSrzISHBKctFQ._1UBpAXP408Ez_L_mXhW5Q9 { background:rgba(var(--oled-accent-rgb),.15) !important; box-shadow:inset 3px 0 var(--oled-accent) !important; }
+:root[data-oled-accent] #oled-continue { outline:1px solid rgba(var(--oled-accent-rgb),.22); outline-offset:-1px; }
+:root[data-oled-accent] .UVeN0kaD3zv1feMj_mMw5:not(._3xi-HLpFVHaakihoqhQ_6C) { border-color:rgba(var(--oled-accent-rgb),.24) !important; }
+:root[data-oled-corners="true"] .UVeN0kaD3zv1feMj_mMw5,
+:root[data-oled-corners="true"] .DialogContent,
+:root[data-oled-corners="true"] .contextMenu,
+:root[data-oled-corners="true"] .contextMenuContents,
+:root[data-oled-corners="true"] ._2Kmn7fJOkLT4KyWl467a9M,
+:root[data-oled-corners="true"] ._2cIsMgTamV-qptkDKO0XNC,
+:root[data-oled-corners="true"] ._2gZXhRmKUk68pA28-5ZmGQ ._1IX7FPSY9Jb82KhBVBSkZa,
+:root[data-oled-corners="true"] #oled-continue { border-radius:var(--oled-radius) !important; }
+:root[data-oled-corners="true"] .DialogInput,
+:root[data-oled-corners="true"] .DialogDropDown,
+:root[data-oled-corners="true"] ._20QAC4WMXm8qFE8waUT5oo,
+:root[data-oled-corners="true"] ._2DZ22hi3bSpiIOoroFSaO_ input,
+:root[data-oled-corners="true"] .UVeN0kaD3zv1feMj_mMw5 .VytJzt3Z_t6332-n24Yrc,
+:root[data-oled-corners="true"] .UVeN0kaD3zv1feMj_mMw5 .ddB5GVHCwLezhshXUMCNL,
+:root[data-oled-corners="true"] .UVeN0kaD3zv1feMj_mMw5 .ddB5GVHCwLezhshXUMCNL img { border-radius:var(--oled-small-radius) !important; }
+/* Keep the in-page Play/Install and statistics bar visually separate from the hero.
+   The sticky scrolling copy intentionally remains full width. */
+:root[data-oled-play-card="true"] ._3Yf8b2v5oOD8Wqsxu04ar._1U7LKpx70kEsz3jJwAFOi- {
+  width:calc(100% - 24px);
+  margin:12px 12px 10px;
+  background:var(--oled-panel) !important;
+  box-shadow:inset 0 0 0 1px var(--oled-border),0 4px 14px rgba(0,0,0,.28);
+}
+:root[data-oled-corners="true"][data-oled-play-card="true"] ._3Yf8b2v5oOD8Wqsxu04ar._1U7LKpx70kEsz3jJwAFOi-,
+:root[data-oled-corners="true"][data-oled-play-card="true"] ._3Yf8b2v5oOD8Wqsxu04ar._1U7LKpx70kEsz3jJwAFOi- > ._3fLo166MlaNqP8r8tTyRz {
+  border-radius:var(--oled-radius);
+  overflow:hidden;
+}
+#oled-continue .oled-banner-actions { display:flex; align-items:center; gap:18px; }
+#oled-continue .oled-view-game { color:#e0e7ee; padding:8px 2px; background:transparent; border:0; border-bottom:1px solid rgba(var(--oled-accent-rgb),.65); font:inherit; cursor:pointer; }
+#oled-continue .oled-view-game:hover { color:var(--oled-accent); }
+#oled-continue .oled-achievement-summary { display:flex; align-items:center; gap:12px; color:#d5dce3; font-size:12px; }
+#oled-continue .oled-achievement-summary progress { width:110px; height:5px; border:0; border-radius:5px; overflow:hidden; }
+#oled-continue progress::-webkit-progress-bar { background:rgba(255,255,255,.17); }
+#oled-continue progress::-webkit-progress-value { background:var(--oled-accent); }
+#oled-settings-button { flex-shrink:0; align-self:center; margin:0 12px; border:1px solid #30363c; border-radius:6px; background:#000; color:#b5c1cc; padding:5px 10px; cursor:pointer; font:inherit; font-size:11px; letter-spacing:1px; }
+#oled-settings-button:hover { color:var(--oled-accent); border-color:var(--oled-accent); }
+.oled-settings { width:440px; max-width:calc(100vw - 48px); max-height:calc(100vh - 48px); box-sizing:border-box; overflow:auto; padding:24px; border:1px solid #343a40; border-radius:12px; background:#080a0c; color:#e7edf3; font-family:inherit; box-shadow:0 20px 90px #000; }
+.oled-settings::backdrop { background:rgba(0,0,0,.72); }
+.oled-settings-header { display:flex; align-items:center; justify-content:space-between; gap:20px; }
+.oled-settings h2 { margin:0; font-size:22px; }
+.oled-settings-intro,.oled-settings-note { color:#a8b2bd; font-size:13px; line-height:1.5; }
+.oled-setting-row { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:12px 0; border-bottom:1px solid #20252a; font-size:14px; }
+.oled-setting-row input[type=checkbox] { accent-color:var(--oled-accent); width:18px; height:18px; }
+.oled-setting-row input[type=range] { accent-color:var(--oled-accent); width:110px; }
+.oled-setting-row input[type=color] { width:48px; height:28px; border:0; background:transparent; }
+.oled-setting-row output { min-width:36px; text-align:right; font-size:12px; color:#acb8c4; }
+.oled-settings button,.oled-settings select { background:#171d23; border:1px solid #3a434d; border-radius:6px; padding:7px 10px; color:#e7edf3; cursor:pointer; font:inherit; }
+.oled-settings button:hover { border-color:var(--oled-accent); }
+.oled-settings :focus-visible,#oled-settings-button:focus-visible,#oled-continue .oled-view-game:focus-visible { outline:2px solid var(--oled-accent); outline-offset:3px; }
+.oled-settings .oled-reset { margin-top:12px; }
+:root[data-oled-motion="true"] #oled-continue { animation:oled-appear .2s ease-out; }
+:root[data-oled-motion="true"] .GameListEntryContainer,
+:root[data-oled-motion="true"] #oled-continue .oled-view-game,
+:root[data-oled-motion="true"] #oled-settings-button { transition:background-color .14s ease,color .14s ease,box-shadow .14s ease; }
+@keyframes oled-appear { from {opacity:0;} to {opacity:1;} }
+@media(max-width:1200px) {  #oled-continue .oled-continue-content { gap:12px; padding:24px; } #oled-continue .oled-continue-logo { max-height:100px; } }
+@media(prefers-reduced-motion:reduce) { :root[data-oled-motion] #oled-continue { animation:none !important; } :root[data-oled-motion] .GameListEntryContainer,:root[data-oled-motion] #oled-continue .oled-view-game,:root[data-oled-motion] #oled-settings-button { transition:none !important; } }
+/* Public beta: all additions follow the preference attributes. */
+#oled-continue { height:var(--oled-banner-height,370px); min-height:260px; border-radius:var(--oled-radius,10px); background:var(--oled-panel,#000); }
+#oled-continue .oled-continue-logo { max-height:min(110px,calc(var(--oled-banner-height,370px) - 210px)); }
+#oled-continue .oled-banner-actions { flex-wrap:wrap; gap:12px; }
+:root[data-oled-accent] #oled-continue { outline-color:var(--oled-border); }
+:root[data-oled-accent] .UVeN0kaD3zv1feMj_mMw5:not(._3xi-HLpFVHaakihoqhQ_6C) { border-color:var(--oled-border) !important; background-color:var(--oled-panel) !important; }
+:root[data-oled-surface] :is(.AppDetailsSection,.AppDetailsSectionContainer,.oled-release-countdown) { background-color:var(--oled-panel) !important; border-color:var(--oled-border) !important; }
+:root[data-oled-focus="true"][data-oled-hide-news="true"] :is(.UpdatesContainer,.LibraryHomeWhatsNew,.rvYRfhjWoi57GShuRcAwP) { display:none !important; }
+:root[data-oled-focus="true"][data-oled-hide-activity="true"] :is(.ActivityFeedContainer,._3yTl3RiWfo-Itg-xp967wP) { display:none !important; }
+:root[data-oled-density="compact"] { --oled-card-gap:10px; --oled-content-pad:16px; }
+:root[data-oled-density="native"] { --oled-card-gap:24px; --oled-content-pad:26px; }
+:root[data-oled-density="comfortable"] { --oled-card-gap:32px; --oled-content-pad:32px; }
+#oled-continue { margin:var(--oled-card-gap,24px); }
+#oled-continue .oled-continue-content { padding:var(--oled-content-pad,26px); gap:10px; }
+:root[data-oled-density="compact"] .oled-release-countdown { padding:14px 18px; }
+:root[data-oled-density="comfortable"] .oled-release-countdown { padding:28px 32px; }
+:root[data-oled-contrast="true"] :is(.oled-continue-meta,.oled-release-label,.oled-release-note,.oled-settings-note,.oled-settings-intro) { color:#d6dee6 !important; }
+:root[data-oled-contrast="true"] :is(.GameListEntryContainer,.AppDetailsSection) { color:#e1e7ed; }
+.oled-release-heading { color:var(--oled-countdown-color,#71cbf8); }
+:root[data-oled-countdown-size="compact"] .oled-release-countdown { padding:14px 18px; }
+:root[data-oled-countdown-size="compact"] .oled-release-digits { grid-template-columns:repeat(4,minmax(40px,72px)); gap:8px; margin:10px 0; }
+:root[data-oled-countdown-size="compact"] .oled-release-value { font-size:24px; }
+.oled-settings { width:620px; max-width:calc(100vw - 32px); max-height:calc(100vh - 32px); }
+.oled-setting-row > span { flex:1; min-width:0; }
+.oled-setting-row select { max-width:52%; min-width:0; }
+.oled-setting-row input { flex-shrink:0; }
+.oled-settings-group { margin-top:20px; border-top:1px solid #30363c; padding-top:16px; }
+.oled-settings-group summary { font-size:17px; font-weight:600; cursor:pointer; }
+.oled-preset-row { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0; }
+.oled-settings-json { width:100%; min-height:96px; box-sizing:border-box; resize:vertical; color:#dce6ef; background:#000; border:1px solid #39444d; padding:10px; }
+.oled-settings input[type=file] { max-width:100%; font:inherit; }
+.oled-preview { display:grid; gap:8px; padding:12px; background:#000; border:1px solid #30363c; margin:16px 0; font-size:12px; }
+.oled-preview > div { border-radius:var(--oled-radius); padding:14px; }
+.oled-preview-hero { background:linear-gradient(110deg,#142130,var(--oled-accent)); color:#fff; }
+.oled-preview-card,.oled-preview-news { background:var(--oled-panel); border:1px solid var(--oled-border); }
+:root[data-oled-focus="true"][data-oled-hide-activity="true"] .oled-preview-news { display:none; }
+@media(max-width:800px) { .oled-settings { padding:18px; } #oled-continue .oled-continue-title { font-size:24px; max-width:100%; } #oled-continue .oled-continue-logo { width:min(240px,80%); } #oled-continue .oled-continue-meta { font-size:12px; } }
+
+
+:root[data-oled-banner="false"] .oled-preview-hero { display:none; }
+:root[data-oled-play-card="false"] .oled-preview-card { border-color:transparent; border-radius:0; }

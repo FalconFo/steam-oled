@@ -1,0 +1,33 @@
+{
+    "name":  "STEAM OLED",
+    "author":  "FalconFo",
+    "version":  "1.7.0-beta.1",
+    "github":  {
+                   "owner":  "FalconFo",
+                   "repo_name":  "steam-oled"
+               },
+    "header_image":  "https://raw.githubusercontent.com/FalconFo/steam-oled/main/media/library.png",
+    "splash_image":  "https://raw.githubusercontent.com/FalconFo/steam-oled/main/media/gamepage.png",
+    "description":  "A true-black OLED theme that keeps Steam’s familiar layout while giving it a cleaner, more refined look. Customize rounded corners, accent colors, spacing, and more. Optional enhancements include a recently played game banner, release countdowns, and Focus Mode—all while preserving original game artwork and Steam’s native controls.",
+    "Patches":  [
+                    {
+                        "MatchRegexString":  "^(?!https?://)(?:Steam$|.*Supernav$|.*Menu$|.*ModalDialogPopup.*|.*FullModalOverlay.*|.*friendsui-container.*|notificationtoasts_.*|SteamBrowser_Find$|.*Properties.*|Achievements$)",
+                        "TargetCss":  "oled.css"
+                    },
+                    {
+                        "MatchRegexString":  "^Steam$",
+                        "TargetCss":  "home-banner.css",
+                        "TargetJs":  "home-banner.js"
+                    },
+                    {
+                        "MatchRegexString":  "^Steam$",
+                        "TargetCss":  "release-countdown.css",
+                        "TargetJs":  "release-countdown.js"
+                    },
+                    {
+                        "MatchRegexString":  "^(?!https?://)(?:Steam$|.*Supernav$|.*Menu$|.*ModalDialogPopup.*|.*FullModalOverlay.*|.*friendsui-container.*|notificationtoasts_.*|SteamBrowser_Find$|.*Properties.*|Achievements$)",
+                        "TargetCss":  "personalize.css",
+                        "TargetJs":  "personalize.js"
+                    }
+                ]
+}
