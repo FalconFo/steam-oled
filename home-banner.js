@@ -79,8 +79,10 @@
     }catch(error){console.warn('[STEAM OLED] Recent-game banner unavailable',error);}finally{busy=false;}
   };
   const safeTick=()=>tick().catch(error=>{status='Unavailable';console.warn('[STEAM OLED] Banner unavailable',error);});
-  const preferencesChanged=()=>{generation++;signature='';safeTick();};
-  const visibility=()=>{clearInterval(timer);generation++;if(!document.hidden&&!stopped){safeTick();timer=setInterval(safeTick,2500);}};
+  const initialPreferences=window.__oledRefinements?.preferences||{};
+  let preferenceSignature=JSON.stringify([initialPreferences.banner,initialPreferences.details,initialPreferences.bannerSource,initialPreferences.pinnedApp]);
+  const preferencesChanged=()=>{const p=window.__oledRefinements?.preferences||{};const next=JSON.stringify([p.banner,p.details,p.bannerSource,p.pinnedApp]);if(next===preferenceSignature)return;preferenceSignature=next;generation++;visibility();};
+  const visibility=()=>{clearInterval(timer);generation++;if(window.__oledRefinements?.preferences.banner===false){remove();return;}if(!document.hidden&&!stopped){safeTick();timer=setInterval(safeTick,2500);}};
   const stop=()=>{stopped=true;clearInterval(timer);window.removeEventListener('oled-preferences-changed',preferencesChanged);document.removeEventListener('visibilitychange',visibility);window.removeEventListener('pagehide',stop);remove();};
   window.addEventListener('oled-preferences-changed',preferencesChanged);document.addEventListener('visibilitychange',visibility);
   window.__oledHomeBanner={refresh:safeTick,get status(){return status;},stop};

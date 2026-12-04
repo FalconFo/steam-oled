@@ -1,6 +1,6 @@
-﻿(() => {
+(() => {
  'use strict';
- const defaults={accentMode:'artwork',color:'#58a6ed',banner:true,details:true,corners:true,radius:10,selection:true,motion:true,countdown:true,playCard:true,density:'native',focus:false,hideNews:true,hideActivity:true,bannerSource:'recent',pinnedApp:0,bannerHeight:370,surface:'black',border:24,contrast:false,countdownColor:'#71cbf8',countdownSize:'full'};
+ const defaults={accentMode:'artwork',color:'#58a6ed',banner:true,details:true,corners:true,radius:10,selection:true,motion:true,countdown:true,playCard:true,density:'native',focus:false,hideNews:true,hideActivity:true,bannerSource:'recent',pinnedApp:0,bannerHeight:370,surface:'black',border:24,contrast:false,countdownColor:'#71cbf8',countdownSize:'full',queueEnabled:false,pickerEnabled:false,notesEnabled:false};
  const enums={accentMode:['artwork','custom','steam'],density:['native','compact','comfortable'],bannerSource:['recent','pinned'],surface:['black','raised'],countdownSize:['full','compact']};
  const ranges={radius:[0,18],pinnedApp:[0,4294967295],bannerHeight:[260,520],border:[0,70]};
  function validate(input,strict=false){
@@ -49,18 +49,27 @@
   root.style.setProperty('--oled-border',`rgba(170,190,210,${prefs.border/100})`);root.style.setProperty('--oled-countdown-color',prefs.countdownColor);
   color(prefs.accentMode==='custom'?prefs.color:prefs.accentMode==='steam'?'#58a6ed':cachedColor);window.dispatchEvent(new Event('oled-preferences-changed'));
  };
- const update=patch=>{prefs=schema.validate({...prefs,...patch});try{localStorage.setItem(key,JSON.stringify(prefs));}catch{}apply();};
+ const update=patch=>{
+  const next=schema.validate({...prefs,...patch});
+  try{localStorage.setItem(key,JSON.stringify(next));}catch{
+   const dialog=document.getElementById('oled-settings-dialog');
+   if(dialog){let error=dialog.querySelector('#oled-settings-save-error');if(!error){error=el('p','oled-settings-note');error.id='oled-settings-save-error';error.setAttribute('role','alert');dialog.prepend(error);}error.textContent='Settings could not be saved. Your previous settings are still active. Export them and try again.';
+    for(const input of dialog.querySelectorAll('[name]')){const v=prefs[input.name];if(input.type==='checkbox')input.checked=v;else input.value=String(v);if(input.type==='range'){const out=input.parentElement.querySelector('output');if(out)out.textContent=String(v);}}
+   }return false;
+  }
+  prefs=next;document.getElementById('oled-settings-save-error')?.remove();apply();return true;
+ };
  const close=()=>{document.getElementById('oled-settings-dialog')?.remove();if(returnFocus?.isConnected)returnFocus.focus();};
  const compatibility=()=>{const o=window.opener;return {libraryData:!!o?.appStore?.allApps,artwork:typeof o?.appDetailsStore?.GetHeroImages==='function',releaseData:typeof o?.StoreItemCache?.QueueAppRequest==='function',nativeButton:window.__oledHomeBanner?.status||'Not checked — open Library Home'};};
  const open=()=>{
   if(document.getElementById('oled-settings-dialog'))return;returnFocus=document.activeElement;
   const dialog=el('dialog','oled-settings');dialog.id='oled-settings-dialog';dialog.setAttribute('aria-labelledby','oled-settings-title');
   const header=el('div','oled-settings-header'),title=el('h2',null,'STEAM OLED');title.id='oled-settings-title';
-  const done=el('button',null,'Done');done.type='button';done.onclick=close;header.append(title,done);dialog.append(header,el('p','oled-settings-intro','Public beta · Your changes apply immediately.'));
+  const done=el('button',null,'Done');done.type='button';done.onclick=close;header.append(title,done);dialog.append(header,el('p','oled-settings-intro','0.8 Beta · Your changes apply immediately.'));
   const status=el('p','oled-settings-note');status.setAttribute('role','status');
   const preview=el('div','oled-preview');preview.setAttribute('role','img');preview.setAttribute('aria-label','Live schematic preview of your banner, card surface, corners and accent');
   preview.append(el('div','oled-preview-hero','Library artwork'),el('div','oled-preview-card','Play & game statistics'),el('div','oled-preview-news','News & activity'));dialog.append(preview);
-  const presetRow=el('div','oled-preset-row');for(const [name,label] of [['classic','Classic OLED'],['enhanced','Enhanced OLED']]){const b=el('button',null,label);b.type='button';b.onclick=()=>{update(schema.presets[name]);close();open();};presetRow.append(b);}dialog.append(presetRow,el('p','oled-settings-note','Presets reset the controls below. Export first to keep your setup.'));
+  const presetRow=el('div','oled-preset-row');for(const [name,label] of [['classic','Classic OLED'],['enhanced','Enhanced OLED']]){const b=el('button',null,label);b.type='button';b.onclick=()=>{if(update(schema.presets[name])){close();open();}};presetRow.append(b);}dialog.append(presetRow,el('p','oled-settings-note','Presets reset the controls below. Export first to keep your setup.'));
   let section=dialog;
   const group=(title,description)=>{const box=el('details','oled-settings-group');box.open=true;box.append(el('summary',null,title),el('p','oled-settings-note',description));dialog.append(box);section=box;};
   const row=label=>{const n=el('label','oled-setting-row');n.append(el('span',null,label));section.append(n);return n;};
@@ -79,16 +88,19 @@
   select('pinnedApp','Pinned game',options);range('bannerHeight','Banner height',260,520,' px');
   group('Focus mode','Choose what disappears when Focus mode is enabled. Games and shelves remain available.');toggle('focus','Enable Focus mode');toggle('hideNews','Hide What’s New');toggle('hideActivity','Hide game activity feed');
   group('Release countdown','Uses Steam’s standard scheduled release. Edition-specific early access may differ. Unknown dates keep Steam’s label.');toggle('countdown','Show release countdown');select('countdownSize','Countdown layout',[['full','Full width'],['compact','Compact']]);picker('countdownColor','Countdown heading color');
-  group('Backup & compatibility','Export contains preferences and an optional pinned game ID, not your account or library history.');
+  group('Library tools','Optional additions, off by default. Turning them off keeps your saved queue and notes.');
+  toggle('queueEnabled','Play Next queue');toggle('pickerEnabled','Game picker');toggle('notesEnabled','Personal game notes');
+  const libraryBackup=el('button',null,'Queue & notes backup');libraryBackup.type='button';libraryBackup.onclick=()=>{if(window.__oledLibraryTools)window.__oledLibraryTools.backup();else status.textContent='Library tools are unavailable. Restart Steam after updating the theme.';};section.append(libraryBackup);
+  group('Backup & compatibility','Export contains preferences and an optional pinned game ID. Queue and notes use their separate backup above.');
   const area=el('textarea','oled-settings-json');area.setAttribute('aria-label','Settings JSON to export or import');area.placeholder='Export here, or paste settings to import.';area.spellcheck=false;section.append(area);
   const buttons=el('div','oled-preset-row');
   const exportButton=el('button',null,'Export settings');exportButton.onclick=()=>{area.value=schema.exportText(prefs);area.focus();area.select();status.textContent='Settings exported. Copy the text or save the JSON file.';};
   const download=el('button',null,'Save JSON');download.onclick=()=>{const url=URL.createObjectURL(new Blob([schema.exportText(prefs)],{type:'application/json'}));const a=el('a');a.href=url;a.download='steam-oled-settings.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);status.textContent='Download requested. If Steam blocks it, use Export settings and copy the text.';};
-  const importButton=el('button',null,'Import settings');importButton.onclick=()=>{try{update(schema.importText(area.value));close();open();document.querySelector('#oled-settings-dialog [role=status]').textContent='Settings imported successfully.';}catch(e){status.textContent=e.message;}};
+  const importButton=el('button',null,'Import settings');importButton.onclick=()=>{try{if(update(schema.importText(area.value))){close();open();document.querySelector('#oled-settings-dialog [role=status]').textContent='Settings imported successfully.';}}catch(e){status.textContent=e.message;}};
   buttons.append(exportButton,download,importButton);section.append(buttons);
   const file=el('input');file.type='file';file.accept='.json,application/json';file.setAttribute('aria-label','Load a settings JSON file');file.onchange=async()=>{const f=file.files[0];if(!f)return;if(f.size>32768){status.textContent='File is too large (maximum 32 KB).';return;}area.value=await f.text();status.textContent='File loaded. Choose Import settings to apply it.';};section.append(file);
   const check=el('button','oled-reset','Check compatibility');check.onclick=()=>{const c=compatibility();status.textContent=`Library: ${c.libraryData?'available':'unavailable'} · Artwork: ${c.artwork?'available':'unavailable'} · Release dates: ${c.releaseData?'available':'unavailable'} · Banner button: ${c.nativeButton}.`;};section.append(check);
-  const reset=el('button','oled-reset','Reset to Enhanced');reset.onclick=()=>{update(schema.defaults);close();open();};section.append(reset);
+  const reset=el('button','oled-reset','Reset to Enhanced');reset.onclick=()=>{if(update(schema.defaults)){close();open();}};section.append(reset);
   dialog.append(status,el('p','oled-settings-note','Reduced motion is respected. Store and Community pages are untouched.'));
   dialog.addEventListener('cancel',e=>{e.preventDefault();close();});document.body.append(dialog);dialog.showModal();done.focus();
  };

@@ -2,7 +2,7 @@
   'use strict';
   if (location.hostname !== 'steamloopback.host') return;
   window.__oledReleaseCountdown?.stop();
-  let timer, card, currentID=0, requestedAt=0, generation=0, stopped=false;
+  let timer, card, currentID=0, requestedAt=0, generation=0, stopped=false, pending=false;
   const cache=new Map();
   const remove=()=>{card?.remove();card=null;};
   const node=(tag,cls,text)=>{const e=document.createElement(tag);e.className=cls;if(text)e.textContent=text;return e;};
@@ -19,15 +19,17 @@
     if(!coming||!app){remove();currentID=0;generation++;return;}
     if(currentID!==app.appid){remove();currentID=app.appid;requestedAt=0;generation++;}
     const id=currentID,token=generation;
-    if(Date.now()-requestedAt>60000){
+    if(!pending&&Date.now()-requestedAt>60000){
+      pending=true;
       requestedAt=Date.now();
       try{
         const store=window.opener?.StoreItemCache;
         await store?.QueueAppRequest(id,{include_release:true});
-        if(stopped||document.hidden||token!==generation)return;
+        if(stopped||document.hidden||token!==generation){requestedAt=0;return;}
         const item=store?.GetApp(id);
         if(item?.m_ReleaseInfo)cache.set(id,{...item.m_ReleaseInfo});
       }catch{/* Keep Steam's own coming-soon label if release data is unavailable. */}
+      finally{pending=false;}
     }
     if(stopped||token!==generation||!bar.isConnected)return;
     const info=cache.get(id),timestamp=Number(info?.steam_release_date);
@@ -53,8 +55,9 @@
     card.querySelector('.oled-release-note').textContent=seconds?'Standard Steam release · early access may differ':'Waiting for Steam to unlock this game';
   };
   const safeTick=()=>tick().catch(()=>remove());
-  const changed=()=>{generation++;safeTick();};
-  const visibility=()=>{clearInterval(timer);generation++;if(!document.hidden&&!stopped){safeTick();timer=setInterval(safeTick,1000);}};
+  let wasEnabled=window.__oledRefinements?.preferences.countdown!==false;
+  const changed=()=>{const enabled=window.__oledRefinements?.preferences.countdown!==false;if(enabled!==wasEnabled){wasEnabled=enabled;visibility();}};
+  const visibility=()=>{clearInterval(timer);generation++;if(window.__oledRefinements?.preferences.countdown===false){remove();return;}if(!document.hidden&&!stopped){safeTick();timer=setInterval(safeTick,1000);}};
   const stop=()=>{stopped=true;generation++;clearInterval(timer);remove();window.removeEventListener('pagehide',stop);window.removeEventListener('oled-preferences-changed',changed);document.removeEventListener('visibilitychange',visibility);};
   window.__oledReleaseCountdown={stop};window.addEventListener('oled-preferences-changed',changed);document.addEventListener('visibilitychange',visibility);
   visibility();window.addEventListener('pagehide',stop,{once:true});

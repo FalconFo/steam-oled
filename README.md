@@ -1,12 +1,29 @@
 # STEAM OLED
 
-By **FalconFo** · Version **1.7.0-beta.1**
+By **FalconFo** · Version **0.8 Beta**
 
 ![STEAM OLED Library Home](https://raw.githubusercontent.com/FalconFo/steam-oled/main/media/library.png)
 
 A true-black OLED theme that keeps Steam’s familiar layout while giving it a cleaner, more refined look. Customize rounded corners, accent colors, spacing, and more. Optional enhancements include a recently played game banner, release countdowns, and Focus Mode—all while preserving original game artwork and Steam’s native controls.
 
 Store, Community, profiles and other webpages retain their original styling.
+
+## New in 0.8 Beta
+
+Open **OLED > Library tools** to enable any of these additions. All three start
+off, including after an update and in both presets.
+
+- **Play Next:** build an ordered queue on Library Home. Add games through search
+  or from their game pages, reorder them, and remove them when you are done.
+- **Game picker:** get a random suggestion from your visible library. Combine
+  filters for games installed on a device, never played, or in your queue. It
+  avoids repeating the previous suggestion when there is more than one match.
+- **Personal notes:** open a game's page and choose Personal notes. Save up to
+  20,000 characters per game with the Save note button. Failed saves display an
+  error and keep the draft available during the current Steam session.
+
+
+Limits: 100 queued games and 1,000 saved game notes.
 
 ## Screenshots
 
@@ -40,10 +57,8 @@ settings and copy the JSON text instead. No analytics or external theme service.
 Artwork and release data use Steam's existing client APIs and asset URLs.
 
 ## Removal and recovery
-Switch to Steam's default theme in Millennium, fully exit and reopen Steam.
-You can then remove only the `steam-oled` theme folder. Export settings first.
-To downgrade, exit Steam, replace this folder with your saved previous version,
-then restart. Settings from newer versions may be ignored by older versions.
+Switch to Steam's default theme in Millennium
+or safely remove the theme within Millennium settings then fully exit and reopen Steam.
 
 ## Known limitations
 Public beta, tested on one Windows Steam build. Other operating systems, Steam
