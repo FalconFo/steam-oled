@@ -1,4 +1,4 @@
-﻿/* Steam OLED 1.3.4 - desktop-only OLED surfaces and rounded library banners/cards.
+/* Steam OLED 1.3.4 - desktop-only OLED surfaces and rounded library banners/cards.
    Semantic selectors plus class hashes resolved from the installed Steam build. */
 ._1_cYNJSvS6IXs9vLTEYjy5,
 ._14wqdluDeDnnEcg3OSLEmd,
@@ -43,6 +43,7 @@
 ._2sNr7PFYcJZWNkEMCDVVPR,
 ._2tC_c87MH67xQM7Y0pVyXm,
 ._2TKEazUUS3TlniZfpc8OOe,
+._3-GyQfKnKaWozIRLOw4BjY,
 ._30OZKo30O8GHw5FK12Zu8V,
 ._31ptFGGMZrSQc5BCX1e5lm,
 ._36r2az6roul_Oej7D4BMI6,
@@ -53,7 +54,6 @@
 ._3BFcmjAaMyP6GTPwc0VyWi,
 ._3F4YRi5x8CjExTV0rOdSL-,
 ._3fLo166MlaNqP8r8tTyRz,
-._3-GyQfKnKaWozIRLOw4BjY,
 ._3kK4VZViqBjOlDtDPzofcS,
 ._3mz8wQ6Q44B8P7pzPP4Iyw,
 ._3OGeKUgr_1EvormVh8S7uH,
@@ -324,5 +324,21 @@ input.DialogInput, textarea.DialogInput {
 :root ._3pSPluBgf0NeR1kkCLWMhR,
 :root ._2PF_m-I5yte3WnQhpcz8RC {
   box-shadow: inset 0 0 0 1px #202020 !important;
+}
+/* Library recommendation prompt; preserve blue labels and native review actions. */
+._3LE-6w1ItIAB4CKJFCa3Od.ReviewContainer {
+  background-color:#000 !important;
+  background-image:none !important;
+  border-color:#20262c !important;
+}
+._1E_ENwpaym7n3ke0XFpczv.RatingContainer {
+  background-color:#000 !important;
+  background-image:none !important;
+  box-shadow:inset 0 0 0 1px #20262c;
+}
+._1E_ENwpaym7n3ke0XFpczv.RatingContainer .ReviewThumbButton:not(:hover):not(:focus-visible) {
+  background-color:#000 !important;
+  background-image:none !important;
+  box-shadow:inset 0 0 0 1px #294250;
 }
 

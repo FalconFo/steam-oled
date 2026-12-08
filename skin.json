@@ -1,7 +1,7 @@
 {
   "name": "STEAM OLED",
   "author": "FalconFo",
-  "version": "0.8.0-beta.1",
+  "version": "0.9.0-beta.1",
   "github": {
     "owner": "FalconFo",
     "repo_name": "steam-oled"
@@ -33,6 +33,11 @@
       "MatchRegexString": "^Steam$",
       "TargetCss": "library-tools.css",
       "TargetJs": "library-tools.js"
+    },
+    {
+      "MatchRegexString": "^Friends List$",
+      "TargetCss": "friends-oled.css",
+      "TargetJs": "friends-oled.js"
     }
   ]
 }

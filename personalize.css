@@ -103,3 +103,8 @@
 
 :root[data-oled-banner="false"] .oled-preview-hero { display:none; }
 :root[data-oled-play-card="false"] .oled-preview-card { border-color:transparent; border-radius:0; }
+
+.oled-settings-search {display:flex;gap:8px;margin:16px 0 8px;}
+.oled-settings-search input {flex:1;min-width:0;padding:12px 14px;border:1px solid #3d4450;border-radius:4px;background:#000;color:#dcdedf;font:inherit;}
+.oled-settings-search input:focus {outline:2px solid var(--oled-accent,#66c0f4);outline-offset:1px;}
+.oled-settings [hidden] {display:none!important;}

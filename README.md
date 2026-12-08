@@ -1,6 +1,6 @@
 # STEAM OLED
 
-By **FalconFo** · Version **0.8 Beta**
+By **FalconFo** · Version **0.9 Beta**
 
 ![STEAM OLED Library Home](https://raw.githubusercontent.com/FalconFo/steam-oled/main/media/library.png)
 
@@ -8,22 +8,47 @@ A true-black OLED theme that keeps Steam’s familiar layout while giving it a c
 
 Store, Community, profiles and other webpages retain their original styling.
 
-## New in 0.8 Beta
+## New in 0.9 Beta
+
+- **OLED Friends window:** black Friends list and group-chat section, enabled by default. Turn off **OLED → Appearance → OLED Friends window** to restore Steam's original colors immediately. Uses storage events, with no polling or DOM observer. This option targets the Friends List window; separate conversation windows are unchanged.
+
+- Compact OLED-black Play Next menu with readable disabled actions and clean keyboard focus.
+- Pure-black Library recommendation prompt, retaining Steam’s blue action labels.
+- Artwork shelf, native picker action, quiet notes links, and searchable OLED settings.
+
+## Library tools
 
 Open **OLED > Library tools** to enable any of these additions. All three start
-off, including after an update and in both presets.
+off, including after an update and in both presets. There is no master switch.
 
 - **Play Next:** build an ordered queue on Library Home. Add games through search
   or from their game pages, reorder them, and remove them when you are done.
 - **Game picker:** get a random suggestion from your visible library. Combine
   filters for games installed on a device, never played, or in your queue. It
   avoids repeating the previous suggestion when there is more than one match.
-- **Personal notes:** open a game's page and choose Personal notes. Save up to
-  20,000 characters per game with the Save note button. Failed saves display an
-  error and keep the draft available during the current Steam session.
+- **Personal notes:** open a game's page and choose Personal notes, then **New note**
+  for each entry. Browse titled notes, search their text, and see created/edited
+  dates. Save with **Save note** or Ctrl+S. Failed saves keep your draft available
+  during the current session. **Undo deletion** restores deleted entries until
+  the theme reloads or Steam closes.
+- **Where I left off preview:** an independent option under Library tools, off
+  by default. Shows the most recently edited saved note on the game page; click
+  it to open that entry. Personal game notes must also be enabled.
+
+Choose **Help me choose** on Library Home for a suggestion with artwork and
+Steam's own Play/Install control. Steam owns its state and colors; if the native
+component is unavailable, the action opens the normal Library game page instead.
+The picker never launches a game automatically.
+
+Use **Search OLED settings** at the top of the OLED panel to find controls.
+Escape clears the query; clearing restores the previous expanded sections.
+Hidden games are excluded from search and suggestions. Previously queued games
+that become hidden or unavailable retain their place with an unnamed placeholder.
 
 
-Limits: 100 queued games and 1,000 saved game notes.
+Limits: 100 queued games, 100 notes per game, 1,000 notes total, and 20,000
+characters per note. The installed filter uses
+the devices Steam reports, so it can include a remote device.
 
 ## Screenshots
 
@@ -57,8 +82,7 @@ settings and copy the JSON text instead. No analytics or external theme service.
 Artwork and release data use Steam's existing client APIs and asset URLs.
 
 ## Removal and recovery
-Switch to Steam's default theme in Millennium
-or safely remove the theme within Millennium settings then fully exit and reopen Steam.
+Switch to Steam's default theme in Millennium or safely remove the theme within Millennium settings then fully exit and reopen Steam.
 
 ## Known limitations
 Public beta, tested on one Windows Steam build. Other operating systems, Steam

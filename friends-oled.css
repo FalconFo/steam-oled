@@ -1,0 +1,25 @@
+/* Optional Friends window surfaces. No layout changes, filters, polling, or avatar/status recoloring. */
+html.friendsui-container[data-oled-friends="true"],
+html.friendsui-container[data-oled-friends="true"] :is(body,.popup_chat_frame,.chat_main,.chat_main_flex,.friendsListContainer,.friendlist,.friendListHeaderContainer,.currentUserContainer,.friendListButtons,.socialTabSearchContainer,.socialTabContainer,.socialListTab,.FriendsListContent,.FriendsListInsetShadowCtn,.friendlistListContainer,.listContentContainer,.friendsContainer,.friendGroup,.gameGroup,.gameGroupContainer,.groupHeaderContainer,.friendCategoryContainer,.FriendsListChatSection,.ChatRoomListContainerParent,.friendsListSectionTitle,.chatRoomListContainer,.ChatRoomList,.ChatRoomList_Empty,.friendListFooter) {
+ background-color:#000 !important;
+ background-image:none !important;
+}
+html.friendsui-container[data-oled-friends="true"] :is(.titleBarContainer,.TitleBar,.chatTitleBar,.title-area-highlight,.statusHeaderGlow,.FriendListInsetShadowTop,.FriendListInsetShadowBottom) {
+ background-color:transparent !important;
+ background-image:none !important;
+ box-shadow:none !important;
+}
+html.friendsui-container[data-oled-friends="true"] :is(.socialTabContainer,.friendsListSectionTitle,.friendListFooter,.friendListHeaderContainer) {
+ border-color:#24292f !important;
+ box-shadow:inset 0 -1px #24292f;
+}
+html.friendsui-container[data-oled-friends="true"] :is(.friendTab,.groupChatSectionTitle) {
+ color:#b8c6d2;
+}
+html.friendsui-container[data-oled-friends="true"] :is(.friendListButton,.TabSearchButton,.createChatRoomButton):hover {
+ background-color:#14212b !important;
+}
+html.friendsui-container[data-oled-friends="true"] :is(.friendListButton,.TabSearchButton,.createChatRoomButton):focus-visible {
+ outline:2px solid #66c0f4;
+ outline-offset:-2px;
+}
