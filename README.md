@@ -10,7 +10,7 @@ Store, Community, profiles and other webpages retain their original styling.
 
 ## New in 0.9 Beta
 
-- **OLED Friends window:** black Friends list and group-chat section, enabled by default. Turn off **OLED → Appearance → OLED Friends window** to restore Steam's original colors immediately. Uses storage events, with no polling or DOM observer. This option targets the Friends List window; separate conversation windows are unchanged.
+- **OLED Friends window:** black Friends list and group-chat section, enabled by default. Turn off **OLED → Appearance → OLED Friends window** to restore Steam's original colors immediately.
 
 - Compact OLED-black Play Next menu with readable disabled actions and clean keyboard focus.
 - Pure-black Library recommendation prompt, retaining Steam’s blue action labels.
