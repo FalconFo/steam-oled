@@ -1,7 +1,7 @@
 {
   "name": "STEAM OLED",
   "author": "FalconFo",
-  "version": "0.9.0-beta.1",
+  "version": "0.9.5-beta.1",
   "github": {
     "owner": "FalconFo",
     "repo_name": "steam-oled"
@@ -38,6 +38,11 @@
       "MatchRegexString": "^Friends List$",
       "TargetCss": "friends-oled.css",
       "TargetJs": "friends-oled.js"
+    },
+    {
+      "MatchRegexString": "^(Steam Settings|MillenniumWindow_Settings)$",
+      "TargetCss": "settings-oled.css",
+      "TargetJs": "settings-oled.js"
     }
   ]
 }

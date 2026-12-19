@@ -1,6 +1,6 @@
 (() => {
  'use strict';
- const defaults={accentMode:'artwork',color:'#58a6ed',banner:true,details:true,corners:true,radius:10,selection:true,motion:true,countdown:true,playCard:true,density:'native',focus:false,hideNews:true,hideActivity:true,bannerSource:'recent',pinnedApp:0,bannerHeight:370,surface:'black',border:24,contrast:false,countdownColor:'#71cbf8',countdownSize:'full',queueEnabled:false,pickerEnabled:false,notesEnabled:false,notesPreview:false,friendsOLED:true};
+ const defaults={accentMode:'artwork',color:'#58a6ed',banner:true,details:true,corners:true,radius:10,selection:true,motion:true,countdown:true,playCard:true,density:'native',focus:false,hideNews:true,hideActivity:true,bannerSource:'recent',pinnedApp:0,bannerHeight:370,surface:'black',border:24,contrast:false,countdownColor:'#71cbf8',countdownSize:'full',queueEnabled:false,pickerEnabled:false,notesEnabled:false,notesPreview:false,friendsOLED:true,settingsOLED:true};
  const enums={accentMode:['artwork','custom','steam'],density:['native','compact','comfortable'],bannerSource:['recent','pinned'],surface:['black','raised'],countdownSize:['full','compact']};
  const ranges={radius:[0,18],pinnedApp:[0,4294967295],bannerHeight:[260,520],border:[0,70]};
  function validate(input,strict=false){
@@ -62,12 +62,12 @@
   prefs=next;document.getElementById('oled-settings-save-error')?.remove();apply();return true;
  };
  const close=()=>{document.getElementById('oled-settings-dialog')?.remove();if(returnFocus?.isConnected)returnFocus.focus();};
- const compatibility=()=>{const o=window.opener;return {libraryData:!!o?.appStore?.allApps,artwork:typeof o?.appDetailsStore?.GetHeroImages==='function',releaseData:typeof o?.StoreItemCache?.QueueAppRequest==='function',nativeButton:window.__oledHomeBanner?.status||'Not checked — open Library Home'};};
+ const compatibility=()=>{const o=window.opener;return {libraryData:!!o?.appStore?.allApps,artwork:typeof o?.appDetailsStore?.GetHeroImage==='function'||typeof o?.appDetailsStore?.GetHeroImages==='function',releaseData:typeof o?.StoreItemCache?.QueueAppRequest==='function',nativeButton:window.__oledHomeBanner?.status||'Not checked — open Library Home'};};
  const open=()=>{
   if(document.getElementById('oled-settings-dialog'))return;returnFocus=document.activeElement;
   const dialog=el('dialog','oled-settings');dialog.id='oled-settings-dialog';dialog.setAttribute('aria-labelledby','oled-settings-title');
   const header=el('div','oled-settings-header'),title=el('h2',null,'STEAM OLED');title.id='oled-settings-title';
-  const done=el('button',null,'Done');done.type='button';done.onclick=close;header.append(title,done);dialog.append(header,el('p','oled-settings-intro','0.9 Beta · Your changes apply immediately.'));
+  const done=el('button',null,'Done');done.type='button';done.onclick=close;header.append(title,done);dialog.append(header,el('p','oled-settings-intro','0.9.5 Beta · Your changes apply immediately.'));
   const status=el('p','oled-settings-note');status.setAttribute('role','status');
   const searchWrap=el('div','oled-settings-search'),search=el('input'),clear=el('button',null,'Clear');
   search.type='search';search.placeholder='Search OLED settings';search.setAttribute('aria-label','Search OLED settings');clear.type='button';clear.onclick=()=>{search.value='';filterSettings();search.focus();};searchWrap.append(search,clear);dialog.append(searchWrap);
@@ -100,6 +100,7 @@
   const picker=(k,label)=>{const n=row(label),input=el('input');input.type='color';input.value=prefs[k];input.name=k;input.oninput=()=>update({[k]:input.value});n.append(input);};
   group('Appearance','Adjust surfaces, spacing and outlines. Steam controls its action-button colors.');
   toggle('friendsOLED','OLED Friends window');
+  toggle('settingsOLED','OLED Steam Settings');
   select('surface','Card surfaces',[['black','Pure OLED black'],['raised','Raised dark cards']]);range('border','Border visibility',0,70,'%');
   select('density','Spacing',[['native','Steam default'],['compact','Compact'],['comfortable','Comfortable']]);toggle('corners','Rounded corners');range('radius','Corner radius',0,18,' px');toggle('playCard','Separate Play / statistics card');
   select('accentMode','Accent source',[['artwork','Game artwork'],['steam','Steam blue'],['custom','Custom color']]);picker('color','Custom accent');toggle('selection','Accent selection highlights');toggle('contrast','Brighter secondary text');toggle('motion','Gentle motion');

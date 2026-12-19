@@ -1,0 +1,73 @@
+/* Steam Settings only. Removing the attribute restores the native palette. */
+html[data-oled-settings="true"] {
+  --os-edge: #1a2026;
+  --os-control: #090d11;
+  --os-hover: #12212d;
+  --os-blue: #75caff;
+  background: #000 !important;
+}
+html[data-oled-settings="true"] :is(body, .PageListColumn, .DialogContentTransition,
+  .DialogContent, .DialogContent_InnerWidth, .ModalPosition_Content, .ModalPosition,
+  .ModalDialogPopup, .title-area-highlight) {
+  background-color: #000 !important;
+  background-image: none !important;
+}
+
+/* Steam sets a separate dark hover color on the icon and its parent. */
+html[data-oled-settings="true"] .PageListColumn {
+  box-shadow: inset -1px 0 var(--os-edge);
+}
+html[data-oled-settings="true"] .PageListColumn .rB0bL-tvRQQ- {
+  color: #bcc6d0 !important;
+  border-radius: 5px;
+}
+html[data-oled-settings="true"] .PageListColumn .rB0bL-tvRQQ- :is(.JQcvLkhr-Qg-, .E3HjqSjUVtk-) {
+  color: inherit !important;
+}
+html[data-oled-settings="true"] .PageListColumn .rB0bL-tvRQQ-:is(:hover, :focus-visible, :focus-within) {
+  color: #fff !important;
+  background-color: var(--os-hover) !important;
+}
+html[data-oled-settings="true"] .PageListColumn .rB0bL-tvRQQ-:is(.mSrabfQ3MsQ-, [aria-selected="true"]) {
+  color: #fff !important;
+  background-color: #0b1d2b !important;
+  box-shadow: inset 3px 0 var(--os-blue);
+}
+html[data-oled-settings="true"] .PageListColumn .rB0bL-tvRQQ-:is(:hover, :focus-within, .mSrabfQ3MsQ-) .JQcvLkhr-Qg- {
+  color: var(--os-blue) !important;
+}
+
+/* A single separator per row keeps long lists quiet. */
+html[data-oled-settings="true"] .DialogContent :is(.kwxrGJQL5-4-, .qGe1GQebZIg-, .Shared_Radio_Group) {
+  background-color: #000 !important;
+  box-shadow: inset 0 -1px var(--os-edge);
+}
+html[data-oled-settings="true"] .DialogContent .kwxrGJQL5-4-:is(:hover, :focus-within) {
+  background-color: #070b0f !important;
+}
+
+/* Keep primary actions, active choices, toggle tracks and storage meters native. */
+html[data-oled-settings="true"] .DialogContent :is(.DialogButton.Secondary, .DialogDropDown,
+  .DialogInput, .TTZ9NSR4SCU-, [role="combobox"], [role="radio"][aria-checked="false"],
+  .lTCTwzSuWec-:not(.wUV6ipJKOzY-)) {
+  background-color: var(--os-control) !important;
+  box-shadow: inset 0 0 0 1px #25313b !important;
+  border-radius: 5px;
+}
+html[data-oled-settings="true"] .DialogContent :is(.DialogButton.Secondary, .DialogDropDown,
+  .DialogInput, .TTZ9NSR4SCU-, [role="combobox"], [role="radio"][aria-checked="false"],
+  .lTCTwzSuWec-:not(.wUV6ipJKOzY-)):is(:hover, :focus-visible):not(.Disabled, :disabled, [aria-disabled="true"]) {
+  color: #fff !important;
+  background-color: var(--os-hover) !important;
+  background-image: none !important;
+  box-shadow: inset 0 0 0 1px #395772 !important;
+}
+html[data-oled-settings="true"] .DialogContent .lTCTwzSuWec-.wUV6ipJKOzY- {
+  background-color: #102232 !important;
+  box-shadow: inset 0 0 0 1px #36658a;
+}
+html[data-oled-settings="true"] :is(.DialogButton, .DialogDropDown, .DialogInput,
+  [role="radio"], [role="combobox"], .rB0bL-tvRQQ-):focus-visible {
+  outline: 2px solid var(--os-blue) !important;
+  outline-offset: -2px;
+}

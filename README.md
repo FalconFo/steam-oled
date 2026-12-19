@@ -1,6 +1,6 @@
 # STEAM OLED
 
-By **FalconFo** · Version **0.9 Beta**
+By **FalconFo** · Version **0.9.5 Beta**
 
 ![STEAM OLED Library Home](https://raw.githubusercontent.com/FalconFo/steam-oled/main/media/library.png)
 
@@ -8,7 +8,11 @@ A true-black OLED theme that keeps Steam’s familiar layout while giving it a c
 
 Store, Community, profiles and other webpages retain their original styling.
 
-## New in 0.9 Beta
+## New in 0.9.5 Beta
+
+- **OLED Steam Settings:** black navigation and option panels with outlined controls. Enabled by default. Turn off **OLED → Appearance → OLED Steam Settings** to restore Steam’s colors.
+
+## 0.9 Beta
 
 - **OLED Friends window:** black Friends list and group-chat section, enabled by default. Turn off **OLED → Appearance → OLED Friends window** to restore Steam's original colors immediately.
 
@@ -36,8 +40,7 @@ off, including after an update and in both presets. There is no master switch.
   it to open that entry. Personal game notes must also be enabled.
 
 Choose **Help me choose** on Library Home for a suggestion with artwork and
-Steam's own Play/Install control. Steam owns its state and colors; if the native
-component is unavailable, the action opens the normal Library game page instead.
+a Play or Install action when available.
 The picker never launches a game automatically.
 
 Use **Search OLED settings** at the top of the OLED panel to find controls.
@@ -87,8 +90,9 @@ Switch to Steam's default theme in Millennium or safely remove the theme within 
 ## Known limitations
 Public beta, tested on one Windows Steam build. Other operating systems, Steam
 beta builds and future updates need community testing. Private Steam APIs and
-CSS class names can change. If the banner's native action component is unavailable,
-it offers View in Library; actual launch/install/stop actions remain Steam-owned.
+CSS class names can change. The banner and picker reuse the native action after a game page loads.
+Before that, ready local games use Steam’s Play or Install shortcut. Other
+states open the game page for Steam’s full controls.
 Missing artwork falls back to a game title. Hidden/unavailable pinned games hide
 the banner until another game is chosen. Games without a precise release timestamp
 keep Steam's own label. Countdown reflects the standard schedule, not a guarantee

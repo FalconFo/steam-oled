@@ -60,28 +60,30 @@
  const core=window.__oledLibraryCore;if(!core)return;
  let storage;try{storage=localStorage;}catch{storage={getItem(){throw Error('Unavailable');},setItem(){throw Error('Unavailable');}};}
  const store=core.createStore(storage),drafts=new Map(),deletedNotes=new Map(),selectedNotes=new Map();
- let timer=null,observer=null,scheduled=null,stopped=false,signature='',dialog=null,dialogFeature='',returnFocus=null,seenCss=false,actionRoot=null,menu=null,dragged=null;
+ let timer=null,observer=null,scheduled=null,stopped=false,signature='',dialog=null,dialogFeature='',returnFocus=null,seenCss=false,refreshAction=null,actionRoot=null,menu=null,dragged=null;
  const prefs=()=>window.__oledRefinements?.preferences||{};
  const enabled=()=>{const p=prefs();return !!(p.queueEnabled||p.pickerEnabled||p.notesEnabled);};
  const node=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e;};
  const button=(text,action)=>{const b=node('button','DialogButton oled-tools-button',text);b.type='button';b.onclick=action;return b;};
  const apps=()=>Array.from(window.opener?.appStore?.allApps||[]).filter(a=>a.app_type===1&&a.visible_in_game_list!==false&&!window.opener?.collectionStore?.BIsHidden?.(a.appid));
  const navigate=id=>window.opener?.SteamClient?.URL?.ExecuteSteamURL('steam://nav/games/details/'+id);
- const selected=()=>{const bar=document.querySelector('.InPage');let fiber=bar?.[Object.keys(bar).find(k=>k.startsWith('__reactFiber$'))];for(;fiber;fiber=fiber.return){const app=fiber.memoizedProps?.overview;if(app?.appid)return {bar,app};}return null;};
- const unmountAction=()=>{actionRoot?.unmount();actionRoot=null;};
+ const selected=()=>{const bar=document.querySelector('.InPage,._6Skb7ujdQCY-');let fiber=bar?.[Object.keys(bar).find(k=>k.startsWith('__reactFiber$'))];for(;fiber;fiber=fiber.return){const app=fiber.memoizedProps?.overview;if(app?.appid)return {bar,app};}return null;};
+ const unmountAction=()=>{refreshAction=null;actionRoot?.unmount();actionRoot=null;};
  const clearDialog=()=>{unmountAction();dialog?.remove();dialog=null;dialogFeature='';if(returnFocus?.isConnected)returnFocus.focus();};
  function artwork(app,cls){
   const img=node('img',cls);img.alt='';img.loading='lazy';let urls=[];
-  try{urls.push(...(window.opener.appDetailsStore.GetHeroImages(app).rgHeroImages||[]));}catch{}
-  try{urls.push(...(window.opener.appDetailsStore.GetHeaderImages(app)||[]));}catch{}
-  let index=0;img.onerror=()=>{if(index<urls.length)img.src=urls[index++];else {img.hidden=true;img.removeAttribute('src');}};img.onerror();return img;
+  if(window.__oledHomeBanner?.heroURLs)urls.push(...window.__oledHomeBanner.heroURLs(window.opener,app));
+  else {try{urls.push(window.opener.appDetailsStore.GetHeroImage?.(app)?.strHeroURL||window.opener.appDetailsStore.GetHeroImages(app).rgHeroImages[0]);}catch{}
+  try{urls.push(...(window.opener.appDetailsStore.GetHeaderImages(app)||[]));}catch{}}
+  let index=0;img.onerror=()=>{while(index<urls.length&&!urls[index])index++;if(index<urls.length)img.src=urls[index++];else {img.hidden=true;img.removeAttribute('src');}};img.onerror();return img;
  }
  function nativeAction(slot,app){
   unmountAction();const o=window.opener,fallback=()=>{slot.replaceChildren(button('View in Library',()=>{clearDialog();navigate(app.appid);}));};
   try{
-   let req;o.webpackChunksteamui.push([['oled-picker-'+Date.now()],{},r=>req=r]);
-   const id=Object.keys(req.m).find(id=>{const s=String(req.m[id]);return s.includes('m_elActionButtonRef')&&s.includes('bShowStreamingSelector');});
-   const Component=id&&req(id).aV,React=o.SP_REACT,DOM=o.SP_REACTDOM,home=document.querySelector('.LibraryHome');
+   let req;if(!window.__oledHomeBanner?.actionType&&!o.webpackChunksteamui&&window.__oledHomeBanner?.actionFallback){refreshAction=window.__oledHomeBanner.actionFallback(slot,app,o);return;}
+   if(!window.__oledHomeBanner?.actionType)o.webpackChunksteamui.push([['oled-picker-'+Date.now()],{},r=>req=r]);
+   const id=req&&Object.keys(req.m).find(id=>{const s=String(req.m[id]);return s.includes('m_elActionButtonRef')&&s.includes('bShowStreamingSelector');});
+   const Component=window.__oledHomeBanner?.actionType||(id&&req(id).aV),React=o.SP_REACT,DOM=o.SP_REACTDOM,home=document.querySelector('.LibraryHome,.-Jz-lDb1AVM-');
    let fiber=home?.[Object.keys(home).find(k=>k.startsWith('__reactFiber$'))];if(!Component||!fiber)throw Error('Native action unavailable');
    class Boundary extends React.Component{constructor(p){super(p);this.state={failed:false};}static getDerivedStateFromError(){return {failed:true};}render(){return this.state.failed?React.createElement('button',{onClick:()=>{clearDialog();navigate(app.appid);}},'View in Library'):this.props.children;}}
    let element=React.createElement(Boundary,null,React.createElement(Component,{overview:app,bShowStreamingSelector:true}));
@@ -157,9 +159,10 @@
  }
  function render(){
   if(stopped||document.hidden||!enabled())return;
+  refreshAction?.();if(prefs().pickerEnabled)window.__oledHomeBanner?.rememberAction?.();
   const cssPresent=getComputedStyle(document.documentElement).getPropertyValue('--oled-tools-enabled').trim()==='1';
   if(seenCss&&!cssPresent){stop();return;}if(cssPresent)seenCss=true;
-  const p=prefs(),home=document.querySelector('.LibraryHome'),game=selected(),all=apps(),map=new Map(all.map(a=>[a.appid,a]));
+  const p=prefs(),home=document.querySelector('.LibraryHome,.-Jz-lDb1AVM-'),game=selected(),all=apps(),map=new Map(all.map(a=>[a.appid,a]));
   const sig=JSON.stringify([!!home,game?.app.appid,p.queueEnabled,p.pickerEnabled,p.notesEnabled,p.notesPreview,store.data.queue,store.error,store.data.queue.map(id=>map.get(id)?.display_name),all.length]);
   if(sig===signature&&(!home||!(p.queueEnabled||p.pickerEnabled)||document.getElementById('oled-library-tools'))&&(!game||!(p.queueEnabled||p.notesEnabled)||document.getElementById('oled-game-tools')))return;
   signature=sig;closeMenu();document.getElementById('oled-library-tools')?.remove();document.getElementById('oled-game-tools')?.remove();document.getElementById('oled-picker-action')?.remove();
