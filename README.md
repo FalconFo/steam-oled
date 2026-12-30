@@ -38,7 +38,7 @@ Under **OLED → Focus & releases**, turn on **Show release countdown**, choose 
 
 Keep a favorite pinned or browse your last five games. Use the arrows to switch games or let the banner rotate every 15 seconds. Adjust its height, choose which part of the artwork stays in view and place it above or below your shelves.
 
-### Smart shelves
+### Custom shelves
 
 Open **OLED → Library** to choose your shelves and put them in order. On Home, each shelf shows a game count. Browse the covers with the arrows or the left and right keys. Empty shelves stay hidden.
 
