@@ -93,10 +93,6 @@
 .oled-preset-row { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0; }
 .oled-settings-json { width:100%; min-height:96px; box-sizing:border-box; resize:vertical; color:#dce6ef; background:#000; border:1px solid #39444d; padding:10px; }
 .oled-settings input[type=file] { max-width:100%; font:inherit; }
-.oled-preview { display:grid; gap:8px; padding:12px; background:#000; border:1px solid #30363c; margin:16px 0; font-size:12px; }
-.oled-preview > div { border-radius:var(--oled-radius); padding:14px; }
-.oled-preview-hero { background:linear-gradient(110deg,#142130,var(--oled-accent)); color:#fff; }
-.oled-preview-card,.oled-preview-news { background:var(--oled-panel); border:1px solid var(--oled-border); }
 :root[data-oled-focus="true"][data-oled-hide-activity="true"] .oled-preview-news { display:none; }
 @media(max-width:800px) { .oled-settings { padding:18px; } #oled-continue .oled-continue-title { font-size:24px; max-width:100%; } #oled-continue .oled-continue-logo { width:min(240px,80%); } #oled-continue .oled-continue-meta { font-size:12px; } }
 
@@ -108,3 +104,90 @@
 .oled-settings-search input {flex:1;min-width:0;padding:12px 14px;border:1px solid #3d4450;border-radius:4px;background:#000;color:#dcdedf;font:inherit;}
 .oled-settings-search input:focus {outline:2px solid var(--oled-accent,#66c0f4);outline-offset:1px;}
 .oled-settings [hidden] {display:none!important;}
+
+
+/* One fixed header and navigation rail, with only the active pane scrolling. */
+#oled-settings-dialog[open] {display:flex!important;flex-direction:column;width:842px;height:592px;max-width:calc(100vw - 24px);max-height:calc(100vh - 24px);padding:0;overflow:hidden;background:#000!important;border:1px solid #293139;border-radius:12px;font:14px/1.35 "Motiva Sans",Arial,sans-serif;color:#e7edf3}
+#oled-settings-dialog .oled-settings-header {flex:none;padding:15px 20px;border-bottom:1px solid #1d242a;gap:14px}
+#oled-settings-dialog h2 {font-size:16px;letter-spacing:1.1px;white-space:nowrap}
+#oled-settings-dialog .oled-settings-search {flex:1;max-width:320px;margin:0 0 0 auto}
+#oled-settings-dialog .oled-settings-search input {padding:8px 12px;background:#0c1014;color:white;border:1px solid #273039;border-radius:6px;font:inherit}
+#oled-settings-dialog .oled-body {display:flex;min-height:0;flex:1}
+#oled-settings-dialog .oled-nav {display:flex;flex-direction:column;gap:3px;width:188px;padding:14px 10px;border-right:1px solid #1d242a;overflow:auto;flex:none;background:#050708}
+#oled-settings-dialog .oled-nav button {text-align:left;background:transparent;border:0;color:#b8c1ca;white-space:nowrap;padding:10px 12px;flex:none}
+#oled-settings-dialog .oled-nav button:hover {background:#131a20;color:white}
+#oled-settings-dialog .oled-nav button[aria-current=true] {background:#0d2030;color:#83ccff;box-shadow:inset 3px 0 #46a9f5}
+#oled-settings-dialog .oled-pane {overflow:auto;flex:1;min-width:0;padding:14px 22px;scrollbar-width:thin;scrollbar-color:#38424b transparent}
+#oled-settings-dialog .oled-settings-group {margin:0;padding:0;border:0}
+#oled-settings-dialog .oled-settings-group + .oled-settings-group:not([hidden]) {margin:0}
+#oled-settings-dialog h3 {font-size:21px;color:#fff;margin:0 0 5px;font-weight:600}
+#oled-settings-dialog p {margin:4px 0 10px;font-size:13px}
+#oled-settings-dialog p:empty {display:none}
+#oled-settings-dialog > p:not(:empty) {padding:8px 18px;margin:0;background:#101820}
+#oled-settings-dialog .oled-setting-row {min-height:33px;padding:1px 0;border-color:#151b20;gap:10px;cursor:pointer;color:#cdd5dd}
+#oled-settings-dialog .oled-setting-row:hover {color:white}
+#oled-settings-dialog input[type=checkbox] {appearance:none;width:32px;height:18px;margin:0 1px;background:#303a43;border:0;border-radius:12px;cursor:pointer}
+#oled-settings-dialog input[type=checkbox]::before {content:"";display:block;width:14px;height:14px;background:#e6edf4;border-radius:50%;margin:2px}
+#oled-settings-dialog input[type=checkbox]:checked {background:#1689da}
+#oled-settings-dialog input[type=checkbox]:checked::before {transform:translateX(14px);background:white}
+#oled-settings-dialog select {padding:3px 9px;background:#0d1116;border-color:#25303a}
+#oled-settings-dialog .oled-order-line {display:flex;align-items:center;gap:4px}
+#oled-settings-dialog .oled-order-line label {flex:1;min-width:0;margin-right:8px}
+#oled-settings-dialog .oled-order-line>button {width:23px;padding:3px 0;background:transparent;border-color:#202c35}
+#oled-settings-dialog button:disabled {opacity:.32;cursor:default}
+#oled-settings-dialog button:enabled:hover {color:#fff;background:#172532}
+#oled-settings-dialog .oled-reset {font-size:12px;color:#95bbd6;background:transparent;border-color:transparent;padding:4px 0;margin:6px 12px 0 0}
+@media(max-width:700px){
+ #oled-settings-dialog .oled-body {flex-direction:column}
+ #oled-settings-dialog .oled-nav {flex-direction:row;width:auto;padding:6px;border-bottom:1px solid #222}
+ #oled-settings-dialog .oled-pane {padding:12px}
+ #oled-settings-dialog .oled-settings-header {padding:10px;gap:8px}
+ #oled-settings-dialog h2 {font-size:12px}
+ #oled-settings-dialog .oled-settings-search {min-width:0}
+ #oled-settings-dialog .oled-setting-row {font-size:13px}
+}
+
+
+#oled-settings-dialog input::placeholder {font-style:normal;color:#94a4b3}
+#oled-settings-dialog .oled-settings-group:not([hidden]) ~ .oled-settings-group:not([hidden]) {padding-top:16px}
+#oled-settings-dialog .oled-order-line button:enabled:hover {border-color:#528cb6}
+
+
+#oled-settings-dialog .oled-help {display:block;font-size:12px;line-height:16px;font-weight:400;color:#a4b2c0}
+#oled-settings-dialog .oled-setting-row:has(.oled-help) {min-height:44px;padding:2px 0}
+#oled-settings-dialog .oled-field:has([name=dashboard]) {margin-right:54px}
+#oled-settings-dialog .oled-backup-section {display:grid;gap:9px;padding:13px 0;border-top:1px solid #1d242a;min-width:0;grid-template-columns:minmax(0,1fr)}
+#oled-settings-dialog .oled-inline {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap}
+#oled-settings-dialog h4 {font-size:14px;color:#ebf1f7;margin:0;font-weight:600}
+#oled-settings-dialog :is(.oled-preset-row,.oled-actions) {display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin:0}
+#oled-settings-dialog .oled-actions {margin-top:18px}
+#oled-settings-dialog :is(.oled-preset-row,.oled-actions) button {flex:1 1 auto;min-height:34px;margin:0}
+#oled-settings-dialog .oled-backup-section p {margin:6px 0 0}
+#oled-settings-dialog .oled-settings-json {display:block;margin:0;min-height:64px;height:76px;border-radius:6px;background:#070a0d;font:inherit}
+#oled-settings-dialog input[type=file] {font-size:12px;color:#acbac7}
+#oled-settings-dialog input::file-selector-button {font:inherit;padding:5px 10px;color:#dce6f0;background:#101820;border:1px solid #293542;border-radius:5px;cursor:pointer;margin-right:9px}
+
+#oled-settings-dialog .oled-field {display:flex;align-items:center;min-width:0;flex:1;gap:6px;border-bottom:1px solid #161e24}
+#oled-settings-dialog .oled-field label {flex:1;min-width:0;border:0;margin:0}
+#oled-settings-dialog .modified label>span {color:#87d0ff}
+#oled-settings-dialog .oled-single {flex:none;width:26px;height:26px;padding:0;border:0;background:transparent;color:#85caff;font:18px/1 "Segoe UI Symbol",sans-serif}
+#oled-settings-dialog .oled-single:disabled {visibility:hidden}
+#oled-settings-dialog .oled-changes[aria-pressed=true] {background:#10314a;color:#a3dbff;border-color:#3581b6}
+#oled-settings-dialog .oled-live {margin-top:auto;padding:10px 12px;color:#98aab9;font-size:12px}
+#oled-welcome {position:fixed;bottom:56px;right:18px;width:min(354px,calc(100vw - 36px));box-sizing:border-box;max-height:calc(100vh - 80px);overflow:auto;padding:18px;background:#000;border:1px solid #263743;border-radius:12px;box-shadow:0 10px 38px #000b;color:white;font:14px/1.4 "Motiva Sans",sans-serif;z-index:10000}
+#oled-welcome>div {display:flex;align-items:center;justify-content:space-between;gap:8px}
+#oled-welcome h2 {font-size:17px;margin:0;color:white}
+#oled-welcome p,#oled-welcome small {display:block;color:#afbecb;font:13px/1.45 "Motiva Sans",sans-serif;margin:4px 0}
+#oled-welcome button {background:transparent;border:0;color:#83cffb;font:inherit;cursor:pointer;padding:4px}
+#oled-welcome .oled-choice {display:block;text-align:left;width:100%;box-sizing:border-box;background:#090d10;border:1px solid #202a32;border-radius:7px;margin-top:10px;padding:10px 12px 6px;color:white;font-weight:600}
+#oled-welcome button:is(:hover,:focus-visible) {background:#0e2535;border-color:#438bc1;color:#9adaff}
+@media(max-width:700px){
+ #oled-settings-dialog .oled-settings-header {flex-wrap:wrap}
+ #oled-settings-dialog .oled-settings-search {order:4;flex-basis:100%;max-width:none}
+ #oled-settings-dialog .oled-changes {margin-left:auto}
+ #oled-settings-dialog .oled-live {min-width:155px;padding:3px}
+ #oled-settings-dialog .oled-field input[type=range] {width:19vw}
+}
+
+#oled-settings-dialog button.oled-reset:enabled {color:#94c9ed;background:transparent;border:0;padding:5px 0;font-weight:400}
+#oled-settings-dialog button.oled-reset:enabled:hover {color:white;text-decoration:underline}

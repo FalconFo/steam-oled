@@ -1,0 +1,31 @@
+/* Separate switches for client surfaces. Keep status, progress and action colors. */
+html[data-oled-windows~="chat"] :is(.ChatWindow,.chatHeader,.chatRoomGroupHeader,.chatTabSetContainer,.ChatTabs,.chatRoomGroupActiveChat,.chatRoomGroupNav,.chatRoomChannelGroups,.chatTabOpen,.chatWindow,.ChatRoom,.chatRoom,.ChatRoomGroupDialog,.chatRoomGroupDialog,.chatRoomGroupDialogContent,.ChatHistoryContainer,.ChatHistory,.chatHistory,.chatEntry,.chatEntryArea,.chatRoomHeader,.ChatRoomHeader,.chatTabList,.chatWindowContent,.ChatRoomGroupNav,.ChatRoomGroupChat,.chatDialogs,.chatDialog,.chat_dialog,.chat_dialog_content,.chat_main:has(.chatHistory)),
+html[data-oled-windows~="properties"] :is(.AppProperties,.AppPropertiesDialog,.AppPropertiesContent),
+html[data-oled-windows~="achievements"] :is(.AchievementsDialog,.AchievementProgressDialog,.AchievementsPage,.AchievementList,.AchievementDetails),
+html[data-oled-windows~="downloads"] :is(.DownloadsPage,.DownloadList,.DownloadSection,.DownloadsPage .Section,.DownloadsPage .Header,.DownloadsPage .DownloadGraph),
+html[data-oled-windows~="notifications"] :is(.NotificationList,.NotificationsMenu,.NotificationPopup,.NotificationMenu,.NotificationHeader,.NotificationListContainer),
+html[data-oled-windows~="toasts"] :is(.notificationToast,.Toast,.ToastContainer,.NotificationToast,.ToastTemplate),
+html[data-oled-windows~="menus"] :is(.contextMenu,.contextMenuContents,.ContextMenu,.ContextMenuPopup,[role=menu]),
+html:is([data-oled-windows~="properties"][data-oled-surface-type=properties],[data-oled-windows~="achievements"][data-oled-surface-type=achievements],[data-oled-windows~="notifications"][data-oled-surface-type=notifications],[data-oled-windows~="toasts"][data-oled-surface-type=toasts]) :is(body,.DialogContent,.DialogContent_InnerWidth,.ModalPosition_Content,.ModalDialogPopup,.DialogContentTransition,#root>div) {
+ background-color:#000!important;background-image:none!important;border-color:#202830!important;
+}
+html[data-oled-windows~="menus"] :is(.contextMenuContents,.ContextMenuPopup,[role=menu]),
+html[data-oled-windows~="toasts"] :is(.NotificationToast,.ToastTemplate),
+html[data-oled-windows~="chat"] :is(.chatEntry,.chatEntryArea),
+html[data-oled-windows~="notifications"] :is(.NotificationList,.NotificationMenu) {
+ box-shadow:inset 0 0 0 1px #293039!important;border-radius:8px!important;
+}
+html[data-oled-windows~="menus"] :is(.contextMenuItem,.ContextMenuItem,[role=menuitem]):not([aria-disabled=true],.disabled):is(:hover,:focus-visible),
+html[data-oled-windows~="properties"] .PageListColumn :is(.DialogButton,.PageListItem):hover,
+html[data-oled-windows~="downloads"] .DownloadsPage .DownloadItem:hover,
+html[data-oled-windows~="notifications"] .NotificationList .NotificationItem:hover {
+ background:#142331!important;color:#fff!important;border-radius:5px;
+}
+
+
+html.Notifications_Menu[data-oled-windows~="notifications"] .JX7h-dItcEs- {background:#000!important;box-shadow:inset 0 -1px #1c252d;color:white}
+html.Notifications_Menu[data-oled-windows~="notifications"] .xplDJzQRG2A- {background:#0b1c29!important;color:#80cbff!important;border-radius:5px!important;box-shadow:inset 0 0 0 1px #21415a!important;font-weight:500}
+html.Notifications_Menu[data-oled-windows~="notifications"] .xplDJzQRG2A-:is(:hover,:focus-visible) {background:#164062!important;color:white!important}
+html.Notifications_Menu[data-oled-windows~="notifications"] :is(.pAjxqLDkSFs-,.CZZybaGEQkg-) {background:#000!important}
+html.Notifications_Menu[data-oled-windows~="notifications"] ._8132vUkdZSw- {color:#e2ebf2!important;font-weight:500}
+html.Notifications_Menu[data-oled-windows~="notifications"] .hKIADPYJUtg- {color:#9aabb9!important;font-size:12px!important;line-height:1.45}

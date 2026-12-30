@@ -1,113 +1,147 @@
 # STEAM OLED
 
-By **FalconFo** · Version **0.9.5 Beta**
+**1.0.0** · A true-black Steam theme for Millennium by **FalconFo**
 
-![STEAM OLED Library Home](https://raw.githubusercontent.com/FalconFo/steam-oled/main/media/library.png)
+Keep Steam’s familiar layout, give your game artwork a black backdrop and see exactly how long is left until a scheduled release. You can leave it there or build a Library Home around the games you actually want to play.
 
-A true-black OLED theme that keeps Steam’s familiar layout while giving it a cleaner, more refined look. Customize rounded corners, accent colors, spacing, and more. Optional enhancements include a recently played game banner, release countdowns, and Focus Mode—all while preserving original game artwork and Steam’s native controls.
+[Get STEAM OLED](https://steambrew.app/themes) · [Release notes](https://github.com/FalconFo/steam-oled/blob/main/CHANGELOG.md) · [Report a bug](https://github.com/FalconFo/steam-oled/issues)
 
-Store, Community, profiles and other webpages retain their original styling.
+![Full Steam Library with Rayman Legends Retold, What’s New and Recent Games](https://raw.githubusercontent.com/FalconFo/steam-oled/main/media/library-full.png)
 
-## New in 0.9.5 Beta
+## Release countdowns
 
-- **OLED Steam Settings:** black navigation and option panels with outlined controls. Enabled by default. Turn off **OLED → Appearance → OLED Steam Settings** to restore Steam’s colors.
+Open an upcoming game in your Library. When Steam provides a precise release time, you’ll see the date and time in your time zone, plus a live countdown in days, hours, minutes and seconds.
 
-## 0.9 Beta
+![Phantom Blade Zero with the STEAM OLED countdown below its Library artwork](https://raw.githubusercontent.com/FalconFo/steam-oled/main/media/countdown.png)
 
-- **OLED Friends window:** black Friends list and group-chat section, enabled by default. Turn off **OLED → Appearance → OLED Friends window** to restore Steam's original colors immediately.
+*Phantom Blade Zero preview using the date and time from an earlier Library screenshot. The timer follows the standard release schedule.*
 
-- Compact OLED-black Play Next menu with readable disabled actions and clean keyboard focus.
-- Pure-black Library recommendation prompt, retaining Steam’s blue action labels.
-- Artwork shelf, native picker action, quiet notes links, and searchable OLED settings.
+Under **OLED → Focus & releases**, turn on **Show release countdown**, choose **Full width** or **Compact** and pick a heading color. If Steam only gives a month, a quarter or “Coming soon,” you’ll see Steam’s own label until there’s a time to count down to.
+
+## Get started
+
+1. Find **STEAM OLED** by **FalconFo** in the [Millennium theme gallery](https://steambrew.app/themes). Install it and select it as your theme.
+2. Choose a starting point on the welcome card, or dismiss it to keep the defaults.
+3. Click **OLED** on Steam’s bottom bar whenever you want to change something.
+
+| First launch | What you get |
+| --- | --- |
+| **Classic OLED** | Black Steam windows and the usual Library layout. The banner and countdown start off. |
+| **Enhanced OLED** | Release countdowns, five recent games, the dashboard, Continue Where You Left Off, Almost Completed and Ctrl + K. |
+| **Customize** | Opens settings so you can pick each feature yourself. |
+
+**Updating from 0.9.5 Beta?** Your setup carries over. Look under **Library** for the new shelves and dashboard, **Library tools** for search and game status, and **Steam Windows** for the new dark panels. You can catch up under **What’s New** or read the [full changelog](https://github.com/FalconFo/steam-oled/blob/main/CHANGELOG.md).
+
+## Library Home
+
+### Continue Playing
+
+Keep a favorite pinned or browse your last five games. Use the arrows to switch games or let the banner rotate every 15 seconds. Adjust its height, choose which part of the artwork stays in view and place it above or below your shelves.
+
+### Smart shelves
+
+Open **OLED → Library** to choose your shelves and put them in order. On Home, each shelf shows a game count. Browse the covers with the arrows or the left and right keys. Empty shelves stay hidden.
+
+| Shelf | Games it shows |
+| --- | --- |
+| **Continue Where You Left Off** | Last played two weeks to six months ago. With Game status enabled, finished and dropped games stay out. |
+| **Almost Completed** | At least 80% of achievements unlocked, with some still to earn. |
+| **Forgotten Gems** | Last played more than six months ago. |
+| **Never Played** | Games you haven’t started yet. |
+| **Recently Updated** | Installed on this PC and updated in the last 30 days. |
+| **Quick Sessions** | Your picks for a short break. Choose **Add to Quick Sessions** on a game’s page. |
+| **Game status** | Games you’ve marked. Use the dropdown to filter by status. |
+
+### Activity dashboard
+
+See your game count, total hours, time played over the last two weeks, most played game, unplayed percentage, disk usage, achievements and perfect games.
+
+Steam sometimes loads progress for only part of your library. Hover over **Achievements** to see how many games it counted. Almost Completed and Recently Updated also depend on what Steam has loaded.
+
+![Steam Library Home with the Continue Playing banner and activity dashboard](https://raw.githubusercontent.com/FalconFo/steam-oled/main/media/home-v1.png)
 
 ## Library tools
 
-Open **OLED > Library tools** to enable any of these additions. All three start
-off, including after an update and in both presets. There is no master switch.
+Turn these on individually under **OLED → Library tools**. Switching a tool off keeps your saved data.
 
-- **Play Next:** build an ordered queue on Library Home. Add games through search
-  or from their game pages, reorder them, and remove them when you are done.
-- **Game picker:** get a random suggestion from your visible library. Combine
-  filters for games installed on a device, never played, or in your queue. It
-  avoids repeating the previous suggestion when there is more than one match.
-- **Personal notes:** open a game's page and choose Personal notes, then **New note**
-  for each entry. Browse titled notes, search their text, and see created/edited
-  dates. Save with **Save note** or Ctrl+S. Failed saves keep your draft available
-  during the current session. **Undo deletion** restores deleted entries until
-  the theme reloads or Steam closes.
-- **Where I left off preview:** an independent option under Library tools, off
-  by default. Shows the most recently edited saved note on the game page; click
-  it to open that entry. Personal game notes must also be enabled.
+### Search with Ctrl + K
 
-Choose **Help me choose** on Library Home for a suggestion with artwork and
-a Play or Install action when available.
-The picker never launches a game automatically.
+Remember writing down a puzzle solution but forgot which game it was for? Type a word from the note and open the matching entry directly.
 
-Use **Search OLED settings** at the top of the OLED panel to find controls.
-Escape clears the query; clearing restores the previous expanded sections.
-Hidden games are excluded from search and suggestions. Previously queued games
-that become hidden or unavailable retain their place with an unnamed placeholder.
+You can also search by title, status, “installed” or “Play Next”. Results show game artwork and install or queue status. Shortcuts take you to Downloads, Storage, Steam Settings, OLED settings, the picker and Add to Play Next.
 
+![Library search with game artwork and shortcuts](https://raw.githubusercontent.com/FalconFo/steam-oled/main/media/search-v1.png)
 
-Limits: 100 queued games, 100 notes per game, 1,000 notes total, and 20,000
-characters per note. The installed filter uses
-the devices Steam reports, so it can include a remote device.
+### Play Next and game picker
 
-## Screenshots
+Add games to **Play Next** from Home or a game’s page. Drag covers into order or right-click for more options.
 
-Full-window captures at 2560 × 1440.
+Can’t decide? Click **Help me choose**. Combine **Never played**, **Installed on a device** and **In Play Next** to narrow it down. The suggestion and match count update as you go. Steam may include games installed on another PC.
 
-![Game page with rounded artwork and a separate statistics card](https://raw.githubusercontent.com/FalconFo/steam-oled/main/media/gamepage.png)
+Click the title to open the game page, add the suggestion to your queue or pick another if there’s more than one match. Nothing launches until you choose it.
 
-## Customize
+![Game picker with filters and a suggested game](https://raw.githubusercontent.com/FalconFo/steam-oled/main/media/picker-v1.png)
 
-![STEAM OLED settings panel](https://raw.githubusercontent.com/FalconFo/steam-oled/main/media/settings.png)
+### Personal notes
 
-![Banner and countdown customization](https://raw.githubusercontent.com/FalconFo/steam-oled/main/media/settings-options.png)
+Open a game, choose **Personal notes → New note** and press **Ctrl + S** to save. Your other entries stay beside the editor, with previews, dates and draft labels. Search the notebook to find an older entry.
 
-Classic OLED disables the banner, countdown, detached statistics card, accents,
-extra rounding and motion. Enhanced enables these additions. Every control can
-be changed independently. Presets reset settings; export first to preserve them.
+Turn on **Where I left off preview** to put your latest saved note on the game page. To show it on Home too, open **OLED → Continue Playing → Show latest saved note**.
 
-- Appearance: black/raised card surfaces, border strength, corners and radius,
-  separate statistics card, artwork/Steam/custom accent, selection and text contrast.
-- Spacing: compact/native/comfortable for added banner and countdown panels.
-  Steam's virtualized game lists retain their native geometry.
-- Banner: recent game or pinned favorite, height, achievements and library shortcut.
-- Focus: independently hide What's New and game activity when enabled.
-- Countdown: enable, full/compact size and heading color.
-- Backup: export JSON, paste/import JSON or load a local JSON file.
-- Compatibility: report availability of Steam library, artwork, release data and button.
+![Game notebook with sample entries beside the editor](https://raw.githubusercontent.com/FalconFo/steam-oled/main/media/notebook-v1.png)
 
-Preferences are stored locally in Steam. Export contains an optional pinned app ID,
-not account details or library history. Steam may block file downloads: use Export
-settings and copy the JSON text instead. No analytics or external theme service.
-Artwork and release data use Steam's existing client APIs and asset URLs.
+### Game status
 
-## Removal and recovery
-Switch to Steam's default theme in Millennium or safely remove the theme within Millennium settings then fully exit and reopen Steam.
+Mark a game **Playing**, **On Hold**, **Planning to Play**, **Completed**, **100% Completed** or **Dropped** on its Library page. You can hide the cover badges and still filter the Game status shelf.
 
-## Known limitations
-Public beta, tested on one Windows Steam build. Other operating systems, Steam
-beta builds and future updates need community testing. Private Steam APIs and
-CSS class names can change. The banner and picker reuse the native action after a game page loads.
-Before that, ready local games use Steam’s Play or Install shortcut. Other
-states open the game page for Steam’s full controls.
-Missing artwork falls back to a game title. Hidden/unavailable pinned games hide
-the banner until another game is chosen. Games without a precise release timestamp
-keep Steam's own label. Countdown reflects the standard schedule, not a guarantee
-of access or edition-specific early access; at zero it waits for Steam to unlock.
-OS reduced-motion preference overrides theme animation. Polling pauses while the
-Steam document is hidden. Some nested native surfaces retain their native styling.
+## Appearance and settings
 
-## Reporting a problem
-Open an [issue](https://github.com/FalconFo/steam-oled/issues) using the bug-report template. Include Steam/Millennium versions, window size and scaling,
-reproduction steps and a screenshot with personal details removed. Exported
-preferences help reproduce issues; inspect the pinned game ID before sharing.
+Use the search box to find a setting across all categories. **Modified** shows only the choices you’ve changed. Click **↺** to restore one default or use the reset button at the bottom of a section. Changes apply immediately.
 
-STEAM OLED is an independent community theme by FalconFo, not affiliated with Valve.
-Game artwork and Steam branding belong to their respective owners. Screenshots
-show the theme in use; runtime artwork comes from each user's Steam client.
+![OLED settings with Library shelf controls](https://raw.githubusercontent.com/FalconFo/steam-oled/main/media/options-v1.png)
 
+| Where to look | What you can change |
+| --- | --- |
+| **Appearance** | Pure black or raised cards, spacing, borders, corners, motion, text contrast and a separate Play area. Use Steam blue, pick a color or match the game artwork. |
+| **Focus & releases** | Hide Steam’s What’s New feed or game activity independently. Adjust the release countdown here too. |
+| **Steam Windows** | Choose dark styling separately for Friends, chat, Steam Settings, Game Properties, Downloads, achievements, context menus, the notification list, popups and Add Non-Steam Game. |
 
-DISCLAIMER** AI generation was USED in development of the theme. **
+Friends, Steam Settings and Add Non-Steam Game start dark. Store, Community and profile pages keep their usual appearance.
+
+[View the game page](https://raw.githubusercontent.com/FalconFo/steam-oled/main/media/gamepage.png) · [View Game Properties](https://raw.githubusercontent.com/FalconFo/steam-oled/main/media/properties-v1.png)
+
+## Keyboard shortcuts
+
+| Shortcut | Action |
+| --- | --- |
+| **Ctrl + K** | Open Library search when enabled |
+| **↑ / ↓**, **Enter**, **Esc** | Move through search results, open one or close search |
+| **Ctrl + S** | Save the current note |
+| **← / →** | Move between covers |
+| **Alt + ← / →** | Reorder a game in Play Next |
+| **Shift + F10** | Open the selected Play Next game’s menu |
+
+## Backups and privacy
+
+**Save a copy before moving PCs or clearing Steam’s browser data.** Open **OLED → Data & Backup** and save both parts.
+
+- **Library backup** includes Play Next, saved notes, statuses and Quick Sessions. Keep the exported text private. It contains your notes and game IDs.
+- **Export settings** saves your theme choices separately. If **Save JSON** is blocked, copy the exported text into a file.
+
+Older Library backups still work. Importing replaces the corresponding data. Choosing a preset replaces your settings. Save a fresh copy first.
+
+OLED data stays on this PC. Accounts using the same Steam browser profile share it. OLED notes are separate from Steam’s built-in notes and don’t sync to Steam Cloud. Drafts and **Undo deletion** last only for the current session, so save before closing Steam or reloading the theme.
+
+You can queue 100 games and save up to 1,000 notes, with 100 per game and 20,000 characters per note.
+
+## Found a bug?
+
+[Open an issue](https://github.com/FalconFo/steam-oled/issues) and tell me what you clicked, what happened and which Steam and Millennium versions you’re using. **OLED → About** has **Check compatibility** and **Copy diagnostics**. Please hide personal details in screenshots.
+
+I’ve tested STEAM OLED on Windows. If you’re using another setup, I’d love to hear how it works for you.
+
+**FalconFo**
+
+---
+
+STEAM OLED is an independent community theme. Steam and the game artwork belong to their respective owners. I used AI tools during development.

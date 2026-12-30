@@ -89,3 +89,148 @@
 .oled-note-preview>span:last-child {color:#8f98a0;font-size:14px;}
 .oled-note-preview:hover {border-color:#66c0f4;}
 @media(max-width:640px) {.oled-notebook-layout {grid-template-columns:minmax(0,1fr);gap:12px;}.oled-notebook-list {max-height:150px;}.oled-notebook-editor .oled-tools-notes {min-height:180px;}}
+
+
+#oled-library-tools {flex:none;min-width:0;max-width:calc(100% - 48px)}
+#oled-library-tools:not(:has(button,.oled-overview)),#oled-library-tools .oled-tools-heading:empty {display:none}
+.oled-smart {margin-top:22px}
+.oled-track {display:flex;gap:14px;overflow:auto;padding:5px 3px 10px;scrollbar-width:thin;scrollbar-color:#34414d transparent}
+.oled-track .oled-tools-cover {flex:0 0 clamp(172px,16vw,310px);aspect-ratio:16/9}
+.oled-track .oled-tools-game-name {width:100%;box-sizing:border-box}
+.oled-badge {position:absolute;top:7px;left:7px;padding:4px 8px;color:#fff;background:#000d;font-size:12px;border-radius:var(--oled-small-radius);border-left:2px solid var(--oled-accent)}
+:is(.oled-smart,.oled-game-tools) select,.oled-tools-dialog input[type=search] {padding:8px 12px;background:#10151a;color:#eef5fc;border:1px solid var(--oled-border);border-radius:var(--oled-small-radius);font:inherit;max-width:100%}
+
+
+
+
+
+.oled-smart .oled-track {scrollbar-width:none}
+.oled-smart .oled-tools-heading .oled-tools-button {font-size:22px;line-height:20px}
+
+
+#oled-palette[open] {display:flex!important;flex-direction:column!important;box-sizing:border-box!important;width:574px!important;max-width:calc(100vw - 24px)!important;max-height:min(530px,85vh)!important;background:#000!important;border:1px solid #29333d!important;padding:0!important;overflow:hidden!important;border-radius:12px!important;color:#e4eaf0}
+#oled-palette .oled-tools-heading {display:flex!important;flex:none;flex-wrap:nowrap;gap:10px;padding:12px 16px;border-bottom:1px solid #202a34;margin:0}
+#oled-palette h2 {display:none}
+#oled-palette .oled-tools-heading:before {content:"";display:block;width:18px;height:18px;flex:none;background:#87caff;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Ccircle cx='10' cy='10' r='7'/%3E%3Cpath d='M15 15L22 22'/%3E%3C/svg%3E") center/contain}
+#oled-palette input[type=search] {flex:1;min-width:0;width:auto!important;padding:5px 0!important;margin:0!important;background:transparent!important;border:none!important;box-shadow:none!important;outline:none!important;font:inherit!important;font-size:16px!important;color:white!important}
+#oled-palette input::placeholder {font-style:normal;color:#91a0ae}
+#oled-palette .oled-tools-heading button {width:auto!important;margin:0;padding:3px 7px;font-size:12px;background:#10151a;color:#c2cfda;border:1px solid #27323e;border-radius:4px}
+#oled-palette #oled-matches {display:flex!important;flex-direction:column!important;flex-wrap:nowrap!important;align-items:stretch!important;gap:2px;padding:8px;min-height:0;overflow:auto;scrollbar-width:thin;scrollbar-color:#34414d transparent;margin:0;max-height:none}
+#oled-palette #oled-matches .oled-hit {display:flex!important;flex:none!important;width:100%!important;box-sizing:border-box;height:44px;padding:6px 10px;gap:12px;align-items:center;text-align:left;border:0;border-radius:6px;background:transparent;color:#dde4ec;cursor:pointer;font:inherit;font-size:14px}
+#oled-palette #oled-matches .oled-hit.current {background:#10283b!important;color:white!important;box-shadow:inset 3px 0 #59b8fa}
+#oled-palette .oled-hit-icon {flex:none;width:44px;height:29px;background:#0c141b;color:#91c9ee;display:grid;place-items:center;border-radius:4px;overflow:hidden;font-size:18px}
+#oled-palette .oled-hit-art {width:44px;height:29px;object-fit:cover}
+#oled-palette .oled-hit-title {flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#oled-palette small,#oled-palette .oled-keys {color:#95a9b9;font-size:12px}
+#oled-palette .oled-keys {flex:none;white-space:pre-wrap;padding:10px 18px;border-top:1px solid #1b242d}
+
+
+.oled-overview {display:flex;flex-wrap:wrap;container-type:inline-size;box-sizing:border-box;gap:16px 0;padding:16px 4px;border:1px solid var(--oled-border);border-radius:var(--oled-radius);background:var(--oled-panel);margin-bottom:20px}
+.oled-overview .oled-stat {flex:1 0 0;min-width:0;padding:0 clamp(10px,1.1cqw,22px);box-sizing:border-box;box-shadow:inset 1px 0 #ffffff17}
+.oled-overview .oled-stat:first-child {box-shadow:none}
+.oled-overview .oled-leader {flex-grow:2.3}
+.oled-overview :is(small,strong) {display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.oled-overview small {font-size:13px;color:#aab9c6;line-height:18px;margin-bottom:5px}
+.oled-overview strong {font-size:17px;line-height:22px;color:#f3f7fb;font-variant-numeric:tabular-nums}
+@container (max-width:1120px) {
+ .oled-overview .oled-stat {flex:1 0 25%}
+ .oled-overview .oled-stat:nth-child(4n+1) {box-shadow:none}
+}
+@container (max-width:590px) {
+ .oled-overview .oled-stat {flex-basis:50%}
+ .oled-overview .oled-stat:nth-child(odd) {box-shadow:none}
+}
+@container (max-width:280px) {
+ .oled-overview .oled-stat {flex-basis:100%;box-shadow:none}
+}
+/* Smart shelves follow the Library's 2:3 capsule proportions. */
+#oled-library-tools .oled-smart {margin:22px 0 0}
+.oled-smart .oled-tools-heading {gap:9px;margin-bottom:6px}
+.oled-smart .oled-tools-heading h2 {flex:none;min-width:0;font-size:18px;line-height:28px}
+.oled-smart .oled-shelf-count {font-size:14px;color:#84919d}
+.oled-smart .oled-tools-heading::after {flex:1}
+.oled-smart .oled-tools-heading select {order:2;padding:4px 9px;font-size:13px}
+.oled-smart .oled-page-arrow {order:3;display:grid;place-items:center;width:26px;height:29px;border:0;background:none;color:#ccd4da;cursor:pointer}
+.oled-smart .oled-page-arrow:before {content:'';width:11px;height:11px;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg)}
+.oled-smart .oled-page-arrow:nth-last-child(2):before {transform:rotate(-135deg)}
+.oled-smart .oled-page-arrow:disabled {opacity:.2;cursor:default}
+.oled-smart .oled-page-arrow:enabled:hover {color:white;background:#ffffff14}
+.oled-smart .oled-track {gap:16px;scroll-snap-type:x proximity;scroll-padding:4px;padding:6px 4px 8px}
+.oled-smart .oled-track .oled-tools-cover {aspect-ratio:2/3;flex:0 0 clamp(120px,9.9vw,210px);scroll-snap-align:start;background:#101923;border-radius:var(--oled-small-radius);box-shadow:0 2px 6px #0009}
+.oled-smart .oled-tools-cover:is(:focus-visible,:hover) {box-shadow:0 0 0 2px #93ccf8!important}
+.oled-smart .has-capsule .oled-tools-game-name {display:none}
+.oled-smart .oled-tools-cover-art {object-position:center}
+.oled-smart .oled-badge {font-size:11px;left:5px;top:5px;max-width:80%}
+.oled-smart .oled-track .oled-tools-cover:focus-visible {outline-offset:1px}
+@media(prefers-reduced-motion:no-preference){
+ html[data-oled-motion=true] .oled-smart .oled-tools-cover {transition:transform .14s ease,box-shadow .14s ease}
+ html[data-oled-motion=true] .oled-smart .oled-tools-cover:hover {transform:translateY(-3px)}
+}
+/* Shared Steam-style toolbar, controls and actions */
+dialog.oled-tools-dialog:is(.oled-picker,.oled-notebook) {padding:0!important;background:#000!important;border:1px solid #28313a!important;border-radius:10px!important;max-height:calc(100vh - 28px);color:#e4ebf0;font:14px/1.4 "Motiva Sans",Arial,sans-serif}
+:is(.oled-notebook,.oled-picker) > .oled-tools-heading {margin:0;padding:13px 18px;border-bottom:1px solid #1e252b;gap:12px;flex-wrap:nowrap}
+:is(.oled-notebook,.oled-picker) > .oled-tools-heading h2 {font-size:18px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:500;margin:0}
+dialog:is(.oled-picker,.oled-notebook) button.oled-tools-button {background:#141b22!important;border:1px solid #27333e!important;color:#d8e1e9!important;box-shadow:none!important;font:inherit;line-height:20px;margin:0;padding:6px 14px;border-radius:4px}
+dialog:is(.oled-picker,.oled-notebook) button.oled-tools-button:hover {color:white!important;background:#243746!important}
+dialog:is(.oled-picker,.oled-notebook) button.oled-primary {background:linear-gradient(105deg,#167fce,#245ac0)!important;border-color:transparent!important;color:white!important}
+dialog:is(.oled-picker,.oled-notebook) button.oled-primary:hover {filter:brightness(1.2)}
+dialog:is(.oled-picker,.oled-notebook) button[hidden] {display:none!important}
+dialog.oled-picker {width:680px}
+.oled-picker .oled-tools-filters {display:flex;gap:8px 20px;padding:14px 18px;margin:0;color:#bdcbd6}
+.oled-picker .oled-tools-filters label {cursor:pointer;font-size:13px}
+.oled-picker .oled-tools-filters input {margin:0;width:16px;height:16px;accent-color:#1999f6}
+.oled-picker .oled-tools-filters label:has(:checked) {color:#7bcaff}
+.oled-picker .oled-tools-pick {padding:0}
+.oled-pick-hero {position:relative;isolation:isolate;height:clamp(155px,29vh,264px);background:#0c1219;overflow:hidden}
+.oled-pick-hero .oled-tools-pick-art {position:absolute;inset:0;width:100%;height:100%;border-radius:0}
+.oled-pick-open {position:absolute;inset:0;width:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;background:linear-gradient(transparent 18%,#0003 48%,#000 100%);color:white;border:none;text-align:left;padding:14px 20px;cursor:pointer;font:inherit}
+.oled-pick-open h3 {font-size:clamp(19px,2vw,28px);font-weight:600;line-height:1.2;text-shadow:0 1px 5px #000;margin:0 0 6px}
+.oled-pick-open:hover h3 {color:#bde4ff}
+.oled-pick-open span {font-size:13px;color:#bccbd8}
+.oled-pick-bar,.oled-pick-controls,.oled-notes-footer {display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap;padding:12px 18px}
+.oled-pick-bar .oled-tools-native-action {margin:0;min-height:0}
+.oled-pick-controls,.oled-notes-footer {border-top:1px solid #202932;color:#98a9b7;font-size:13px}
+.oled-pick-controls .oled-tools-status,.oled-notes-footer .oled-tools-status {margin:0;flex:1;min-width:100px}
+.oled-picker .oled-tools-pick:empty {display:none}
+.oled-tools-dialog.oled-notebook {width:850px}
+.oled-notes-thumb {width:58px;height:32px;border-radius:4px;object-fit:cover}
+.oled-notebook .oled-notebook-layout {grid-template-columns:246px minmax(0,1fr);gap:0}
+.oled-notes-sidebar {min-width:0;background:#06090c;border-right:1px solid #20262d;padding:14px 12px}
+.oled-notes-sidebar .oled-notebook-toolbar {margin:0 0 12px;gap:8px}
+.oled-notes-sidebar .oled-notebook-toolbar input[type=search] {width:100%;background:#000!important;border:1px solid #25303a!important;border-radius:4px;padding:8px 10px;font-size:13px}
+.oled-notes-sidebar .oled-notebook-toolbar button.oled-tools-button {flex:1;font-size:13px;white-space:nowrap;padding:5px 9px}
+.oled-notebook .oled-notebook-list {padding:0;max-height:clamp(190px,40vh,360px);scrollbar-width:thin}
+.oled-notebook .oled-note-entry {margin:0 0 3px;display:block;padding:9px 11px;border:none;text-align:left}
+.oled-notebook .oled-note-entry[aria-pressed=true] {background:#102334;box-shadow:inset 3px 0 #48abf5;color:#fff}
+.oled-note-entry :is(strong,span) {white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.oled-note-entry .oled-excerpt {color:#bdc8d2;margin:3px 0;font-size:13px}
+.oled-notebook .oled-notebook-editor {display:flex;flex-direction:column;padding:16px 20px 12px}
+.oled-notebook .oled-notebook-editor :is(.oled-note-title,.oled-tools-notes) {background:#000!important;border:0!important;box-shadow:none!important;color:#f1f4f8!important;padding:5px 0;outline-offset:3px}
+.oled-notebook .oled-notebook-editor .oled-note-title {font-size:21px;font-weight:600}
+.oled-notebook .oled-notebook-editor > .oled-tools-hint {margin:0 0 10px;padding-bottom:12px;border-bottom:1px solid #20262b;color:#90a2b1}
+.oled-notebook .oled-notebook-editor .oled-tools-notes {flex:1;min-height:clamp(170px,31vh,310px);resize:none;line-height:1.65;font-size:15px}
+.oled-notebook .oled-notebook-editor .oled-notebook-toolbar {margin:12px 0 0;border-top:1px solid #20262b;padding-top:12px}
+.oled-notebook-editor .oled-notebook-toolbar .oled-tools-hint {flex:1;text-align:right;font-size:12px;margin:0 4px}
+.oled-notebook button.oled-delete.oled-tools-button {background:none!important;color:#b5c0cb!important;border-color:transparent!important}
+.oled-notebook button.oled-delete.oled-tools-button:hover {color:#ffb5b5!important;background:#33191b!important}
+@media(max-width:680px){
+ .oled-notebook .oled-notebook-layout {grid-template-columns:minmax(0,1fr)}
+ .oled-notebook .oled-notebook-list {max-height:122px}
+ .oled-notes-sidebar {border:0;border-bottom:1px solid #20262d}
+ .oled-notebook .oled-notebook-editor {padding:12px}
+ .oled-notebook .oled-notebook-editor .oled-tools-notes {min-height:155px}
+ .oled-smart .oled-tools-heading h2 {font-size:16px}
+}
+
+.oled-notes-sidebar .oled-notebook-toolbar input[type=search] {flex:1 0 100%;min-width:0}
+.oled-notes-sidebar .oled-notebook-toolbar button.oled-tools-button {flex:1 0 auto}
+dialog.oled-picker button.oled-primary:disabled {background:#111920!important;color:#95a8b8!important;opacity:1}
+.oled-picker .oled-tools-filters input {appearance:none;background:#070b0f;border:1px solid #45535f;border-radius:3px;cursor:pointer}
+.oled-picker .oled-tools-filters input:checked {background:#1689da;border-color:#1689da}
+.oled-picker .oled-tools-filters input:checked::after {content:"";display:block;width:4px;height:8px;margin:1px 0 0 4px;transform:rotate(45deg);border:solid white;border-width:0 2px 2px 0}
+@media(max-width:480px){.oled-notes-footer span {display:none}}
+dialog.oled-notebook .oled-notebook-editor .oled-note-title:focus-visible {outline:none!important;box-shadow:inset 0 -1px #339bea!important}
+.oled-notebook .oled-notebook-editor > .oled-tools-hint {margin-top:5px}
+.oled-notebook input::placeholder,.oled-notebook textarea::placeholder {font-style:normal;color:#8595a2}
+.oled-notebook .oled-notebook-editor textarea:focus-visible {outline:1px solid #274057;outline-offset:3px}
+.oled-pick-open:focus-visible {outline-offset:-3px}

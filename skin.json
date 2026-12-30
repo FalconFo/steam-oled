@@ -1,14 +1,14 @@
 {
   "name": "STEAM OLED",
   "author": "FalconFo",
-  "version": "0.9.5-beta.1",
+  "version": "1.0.0",
   "github": {
     "owner": "FalconFo",
     "repo_name": "steam-oled"
   },
   "header_image": "https://raw.githubusercontent.com/FalconFo/steam-oled/main/media/cover.png",
   "splash_image": "https://raw.githubusercontent.com/FalconFo/steam-oled/main/media/gamepage.png",
-  "description": "A true-black OLED theme with Steam's familiar layout, customizable styling, and optional library tools: a Play Next queue, game picker, personal notes, recent-game banner, and release countdowns.",
+  "description": "Steam, refined. A true-black theme with your last five games, smart shelves, quick search and a place to remember where you left off.",
   "Patches": [
     {
       "MatchRegexString": "^(?!https?://)(?:Steam$|.*Supernav$|.*Menu$|.*ModalDialogPopup.*|.*FullModalOverlay.*|.*friendsui-container.*|notificationtoasts_.*|SteamBrowser_Find$|.*Properties.*|Achievements$)",
@@ -40,9 +40,14 @@
       "TargetJs": "friends-oled.js"
     },
     {
-      "MatchRegexString": "^(Steam Settings|MillenniumWindow_Settings)$",
+      "MatchRegexString": "^(Steam Settings|MillenniumWindow_Settings|MillenniumWindow_GameProperties)$",
       "TargetCss": "settings-oled.css",
       "TargetJs": "settings-oled.js"
+    },
+    {
+      "MatchRegexString": "^(?![a-zA-Z]+://)(?:Steam|.*Menu|.*Properties.*|.*Achievements.*|.*[Nn]otification.*|.*[Cc]hat.*|.*friendsui-container.*|Friends List|.*ModalDialogPopup.*)$",
+      "TargetCss": "windows.css",
+      "TargetJs": "windows.js"
     }
   ]
 }

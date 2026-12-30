@@ -4,7 +4,8 @@
  window.__oledSettings?.stop();
  const root=document.documentElement,key='steam-oled-preferences-v1';
  function apply(){
-  let enabled=true;try{enabled=JSON.parse(localStorage.getItem(key)||'{}')?.settingsOLED!==false;}catch{}
+  const properties=root.classList.contains('MillenniumWindow_GameProperties');
+  let enabled=!properties;try{const p=JSON.parse(localStorage.getItem(key)||'{}');enabled=properties?p.propertiesOLED===true:p.settingsOLED!==false;}catch{}
   if(enabled)root.dataset.oledSettings='true';else delete root.dataset.oledSettings;
  }
  const storage=e=>{if(e.key===key||e.key===null)apply();};
